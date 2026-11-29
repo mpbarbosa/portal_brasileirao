@@ -72,7 +72,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       AWS_REGION: sa-east-1
-      INSTANCE_ID: i-0ca13c62d0d9d0d00
+      INSTANCE_ID: ${{ vars.DEPLOY_INSTANCE_ID || 'i-0ca13c62d0d9d0d00' }}
       SITE_URL: https://brasileirao.mpbarbosa.com
       HEALTH_ATTEMPTS: ${{ github.event.inputs.health_attempts || '5' }}
       MODE: ${{ github.event.inputs.mode || 'health' }}
