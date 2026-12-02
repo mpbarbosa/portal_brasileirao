@@ -40,7 +40,34 @@ test.describe("Jogos", () => {
     expect(options).toBe(38);
   });
 
+  /**
+   * Both stepper specs pick their own round rather than starting from whatever
+   * the page opened on, and that is not tidiness — it is the only shape of the
+   * test that cannot go red on a day nobody changed anything.
+   *
+   * **The round the page opens on is computed on the SERVER**, by
+   * `currentRound(matches, Date.now())` in `server.ts`, and shipped as a field
+   * of `/api/matches`. The suite's clock fixture freezes the *browser's* clock
+   * to `SNAPSHOT_DATE`; it cannot reach a Node process, so this one value is
+   * the real wall clock reading a frozen snapshot — and it drifts as the
+   * snapshot ages. `currentRound` answers "the earliest unconcluded fixture
+   * whose kickoff is still ahead", so as the seed's unplayed rounds slip into
+   * the past the answer climbs, reaches the **last** round of the season, and
+   * sits there until that one passes too. On the last round the next control is
+   * rightly disabled, and `before + 1` is a round that does not exist.
+   *
+   * That is exactly what took `main` red on 2026-11-29 (run 46320040288, both
+   * projects): the snapshot is `2026-10-12`, the server answered **38**, and
+   * the click waited 30s on a disabled button. It was green again by
+   * 2026-12-02 with nothing fixed, because round 38's own kickoff had passed
+   * and the answer fell back to 30 — a window, not a one-off, and it reopens
+   * on the next snapshot that outlives its own fixtures.
+   *
+   * So these two are about the **control**, which behaves the same at every
+   * round, and the two specs below already pin what it does at each end.
+   */
   test("the next control advances one round", async ({ page }) => {
+    await page.getByRole("combobox", { name: "Rodada" }).selectOption("2");
     const before = await currentRound(page);
     await page.getByRole("button", { name: "Próxima rodada" }).click();
 
@@ -49,10 +76,12 @@ test.describe("Jogos", () => {
   });
 
   test("the previous control goes back one round", async ({ page }) => {
+    await page.getByRole("combobox", { name: "Rodada" }).selectOption("2");
     const before = await currentRound(page);
     await page.getByRole("button", { name: "Rodada anterior" }).click();
 
     expect(await currentRound(page)).toBe(before - 1);
+    await expect(pageHeading(page)).toHaveText(`${before - 1}ª rodada`);
   });
 
   test("selecting a round from the list jumps to it", async ({ page }) => {
