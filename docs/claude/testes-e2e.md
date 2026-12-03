@@ -52,6 +52,32 @@ page's clock does not reach, so it is dated from `E2E_NOW` explicitly. Back when
 that spec read the snapshot's soonest fixture instead, freezing the page alone left
 all four specs still skipping.
 
+**THE SERVER IS NODE TOO, and it is the half of that half nobody had written
+down: `/api/matches` carries a `currentRound` the SERVER computed, from
+`Date.now()`.** `server.ts` calls `currentRound(matches, Date.now())` in both
+cache branches, so the one number that decides which rodada the Jogos page opens
+on is the wall clock reading a frozen snapshot — and no browser fixture can
+reach it. `clock.spec.ts` asserts the page's clock and would stay green through
+any amount of this.
+
+**It drifts, and the drift has a window rather than a date.** `currentRound` is
+"the earliest unconcluded fixture whose kickoff is still ahead", so as the seed's
+unplayed rounds slip into the past the answer climbs, arrives at the **last**
+round of the season, and sits there until that round's own kickoff passes, after
+which it falls back to the last round with a result. Measured on the `2026-10-12`
+snapshot: **30** at the frozen instant, **38** at 2026-11-29, **30** again from
+2026-12-02T00:00Z.
+
+That window took `main` red for three days (run `46320040288`, 2026-11-29, both
+projects) and the cost was not the spec: `reconcile.yml` reads main's own CI
+conclusion, refused to re-dispatch every fifteen minutes exactly as designed, and
+production therefore sat behind `main` while the schedule reported the failure
+over and over. The spec was `rounds.spec.ts`' *"the next control advances one
+round"*, which started from whatever round the page opened on — 38, where the
+control is rightly disabled. It was green again on 2026-12-02 **with nothing
+fixed**, which is the shape to recognise: a spec that comes back on its own did
+not get better, its window closed.
+
 **`tests/e2e/clock.spec.ts` is the spec that names the cause when the fixture
 breaks**, because most specs assert shape rather than dates. Removing the
 `setFixedTime` call once left `meu-time` green and only `clock.spec.ts` red — the
@@ -66,6 +92,12 @@ Rules that follow from that:
 
 - Never assert a specific round number or scoreline — the snapshot ages, and
   `currentRound` advances with the calendar. Assert shape (`/\d+ª rodada/`), not value.
+- **And never start from the round the page opened on**, which is the same rule
+  one step further in: that round is the server's `currentRound` and therefore the
+  wall clock's, so a spec built on it is a spec whose subject moves while the
+  repository stands still. A spec about a control selects its own round and
+  asserts the relation — `tests/e2e/rounds.spec.ts` carries the argument at the
+  two steppers.
 - `allInnerTexts()` and `locator.all()` query immediately and do **not** auto-wait,
   unlike `expect(locator)`. Wait for the table to populate first, or they sample a
   half-rendered DOM — this produced a real flake.
