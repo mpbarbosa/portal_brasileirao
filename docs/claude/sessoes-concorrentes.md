@@ -251,11 +251,15 @@ in a worktree lists it, so a session that has not been told the path will not
 find one. Before this commit `git grep COORDINATION origin/main` returned nothing at
 all, so no session had a reachable way to learn the file existed; that is the
 mechanical reason recording gets skipped, and it is not a discipline problem.
-Four committed files name it now — this one, `docs/development-environment-memory.md`
-and the `session-pending` and `session-teardown` skills — which is deliberate
-redundancy rather than duplication: the address has to be wherever the question
-is being asked, and the two skills are what a session reads while deciding to
-delete something. Read it by that absolute path,
+Two committed files name it now — this one and
+`docs/development-environment-memory.md` — and so do the `session-pending` and
+`session-teardown` skills, as `<root checkout>/.claude/worktrees/COORDINATION.md`.
+That is deliberate redundancy rather than duplication: the address has to be
+wherever the question is being asked, and the two skills are what a session
+reads while deciding to delete something. The skills are no longer committed
+here: they are installed per user from the shared skills collection, and a
+personal skill wins over a project one with the same name, so the copies this
+repository used to carry had stopped being read. Read it by that absolute path,
 and add an entry at the moment you create **or adopt** a worktree. The rules stay
 here, in the file that travels into every worktree; the ledger is the running log
 and the trap catalogue, and it says so itself.
