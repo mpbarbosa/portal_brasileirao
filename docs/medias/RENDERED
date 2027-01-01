@@ -18,154 +18,154 @@
 # two columns by hand — `npm run medias -- publish` does, after reading the upload
 # back, so a hash here means the file is there. `npm run medias -- fetch` gets them.
 
-campanhas-palmeiras-flamengo.mp4                    2026-10-12  95410a388207a180550aca36fa271d9d1495efbe8160a719c1053e929f4beb42  4249369
-campanhas-palmeiras-flamengo.gif                    2026-10-12  7a8bada4c8a1827abd0ac8c13413160a6d0f44c81839a4c189ddbc267d180dfa  6543339
-campanhas-palmeiras-flamengo-miniatura.png          2026-10-12
-campanhas-palmeiras-flamengo-miniatura-11-ao-2.png  2026-10-12
-campanhas-palmeiras-flamengo-youtube.md             2026-10-12
-divisao/pontos-20-clubes.mp4                        2026-10-12  834dd8eb4b504a02a40280d25b833d72dce60b0b983b5dd7f3453fb7735eeb25  5252812
-divisao/pontos-20-clubes.gif                        2026-10-12  871903c66d420b76d3f660ca27c93a45ce95a0cb37041050d352d1f529548ff6  6861550
-divisao/pontos-20-clubes-miniatura.png              2026-10-12
-divisao/pontos-20-clubes-miniatura-46-pontos.png    2026-10-12
-divisao/barras-20-clubes.mp4                        2026-10-12  d538f5d2add680c0d5c87e690d407451c39e203fe1efa46a968812d29e650a67  7284386
-divisao/barras-20-clubes-45.mp4                     2026-10-12  697a304ec7d6d09a996329f89551e15a559f2f62a5705dc1afd83f62ae6b766e  6216032
-divisao/barras-20-clubes-916.mp4                    2026-10-12  066fc36c5af39854b280e23fc963fe9be4aa19794abd55abb6a135ecf8ea76d8  6207092
-divisao/barras-20-clubes.gif                        2026-10-12  73ca60db4e548750ff9a36ff752397371117cabb7491ab435042c3dc4cb8328b  10611687
-divisao/barras-20-clubes-miniatura.png              2026-10-12
-divisao/barras-20-clubes-miniatura-64-pontos.png    2026-10-12
-divisao/barras-20-clubes-youtube.md                 2026-10-12
+campanhas-palmeiras-flamengo.mp4                    2027-01-01  3223893c34b513c4f3a04bf4fe389e893c0cf934fb8110c05199ed9e48c1d022  5325200
+campanhas-palmeiras-flamengo.gif                    2027-01-01  61fd25106c2075f930d995473cae7689f3bd8f688e9ad175bcc22dad3b40bd01  8240783
+campanhas-palmeiras-flamengo-miniatura.png          2027-01-01
+campanhas-palmeiras-flamengo-miniatura-11-ao-2.png  2027-01-01
+campanhas-palmeiras-flamengo-youtube.md             2027-01-01
+divisao/pontos-20-clubes.mp4                        2027-01-01  cb644dd9247719494d236ba42ed13200ddd628f9a3eba7496ac78cab171298db  6521331
+divisao/pontos-20-clubes.gif                        2027-01-01  68245ab2b829af7876dfe85031e42341a3d356f764f61539ab378a268a6e2dfa  8476879
+divisao/pontos-20-clubes-miniatura.png              2027-01-01
+divisao/pontos-20-clubes-miniatura-57-pontos.png    2027-01-01
+divisao/barras-20-clubes.mp4                        2027-01-01  4f32912730df44e1f401ea2b42c3d3c17afaa194ef49c07bb514dcda0c7e4768  9084486
+divisao/barras-20-clubes-45.mp4                     2027-01-01  56948255ea98ff9dc8c14d938129ab24db8daf898a2b55805ece9ce7dc962d61  7830503
+divisao/barras-20-clubes-916.mp4                    2027-01-01  44fe0616fddcbb90aae5be67148f4c15ca4c7fb583a97d8aef507a17e01fddbc  7789974
+divisao/barras-20-clubes.gif                        2027-01-01  69b59c41f45349bc06167b2ea4786902a9bfee87397695729f2090c22bb5e9f7  13456656
+divisao/barras-20-clubes-miniatura.png              2027-01-01
+divisao/barras-20-clubes-miniatura-82-pontos.png    2027-01-01
+divisao/barras-20-clubes-youtube.md                 2027-01-01
 
-athletico-pr/velas-athletico-pr.mp4                 2026-10-12  6c4c585beec8a8b2539337cfd3ab970440a2fad0e83de91a8bf3c8869aca1b13  5065293
-athletico-pr/velas-athletico-pr.gif                 2026-10-12  5da8f27e7cab61939e45f02ceb5258317ce01c9f2696506e381c3b7625388cb3  6463517
-athletico-pr/velas-athletico-pr-miniatura.png       2026-10-12
-athletico-pr/velas-athletico-pr-youtube.md          2026-10-12
-athletico-pr/velas-athletico-pr-45.mp4              2026-10-12  15f4fb07bd7acdddc15472305210c32c7cd0e2a5744acbfdb48514c3ae35049e  3928909
-athletico-pr/velas-athletico-pr-916.mp4             2026-10-12  2eaed25b53b885e3b2787c448b97423b003147c54284a5ef15ff45ca78d29a0d  3923945
-atletico-mg/velas-atletico-mg.mp4                   2026-10-12  a9e7bdd4cf5163aeb8ec24d537c17495a6fa3b2eb9c998912d00328b84aee925  5147034
-atletico-mg/velas-atletico-mg.gif                   2026-10-12  4c1ac6378758041421c66729444a6852c01a893fd1166496bea6347cf61be62d  6545613
-atletico-mg/velas-atletico-mg-miniatura.png         2026-10-12
-atletico-mg/velas-atletico-mg-youtube.md            2026-10-12
-atletico-mg/velas-atletico-mg-45.mp4                2026-10-12  a4ccb40f32cf8223e8a8e1bbf5f8c73640c09b5b827da36aa661733b016235de  4016275
-atletico-mg/velas-atletico-mg-916.mp4               2026-10-12  da67a0b986a9fc88a74a36f03c26d4a173bf4efa743db0c27ef7b012097f4791  3974859
-bahia/velas-bahia.mp4                               2026-10-12  b11352dfb4e1901051520afd5e07135f26b0195a9e95d310e3da9f422142f79c  5018664
-bahia/velas-bahia.gif                               2026-10-12  1a402bef5676e462dee0f4b34f7b6bae2917b189a85d94939eefde13a87b6f0a  6224821
-bahia/velas-bahia-miniatura.png                     2026-10-12
-bahia/velas-bahia-youtube.md                        2026-10-12
-bahia/velas-bahia-45.mp4                            2026-10-12  644d7df673d35bab476357bd7acb9b9e915aaf51e65256dad52ce43ab0651229  3908048
-bahia/velas-bahia-916.mp4                           2026-10-12  67b9c64a0b6c18b2acbe0a426bb8200fdf0653a439607c3d513583730b6b2566  3874719
-botafogo/velas-botafogo.mp4                         2026-10-12  c39e45e5a78ba66bffb58ba8f55c7e6b3bbcda02f32b0d22eb0535a5dc8cf80d  5145669
-botafogo/velas-botafogo.gif                         2026-10-12  2f05243908cd7f54f367a078150a4c83cc648e9c62a160b56dac6084d4679435  6473831
-botafogo/velas-botafogo-miniatura.png               2026-10-12
-botafogo/velas-botafogo-youtube.md                  2026-10-12
-botafogo/velas-botafogo-45.mp4                      2026-10-12  19ea88e4f95ea9d7b787146841a33f657a7f7689a0d0f3eb834290eed5deabb3  4001668
-botafogo/velas-botafogo-916.mp4                     2026-10-12  5360f1531bc734421487b4d06f0acafd90e7edde28464405accb5bbc7d52132d  3986185
-bragantino/velas-bragantino.mp4                     2026-10-12  68ef2bf57ca1a03ed73ccce14cdf075f7146dbb78abf27b03ad37900d8df4495  5061641
-bragantino/velas-bragantino.gif                     2026-10-12  1e0dc43b35529d083670fc389201aee81d12213b8486f59d0bf451cb4d3c0ce0  6313678
-bragantino/velas-bragantino-miniatura.png           2026-10-12
-bragantino/velas-bragantino-youtube.md              2026-10-12
-bragantino/velas-bragantino-45.mp4                  2026-10-12  41c734e8534f66234698310077cb2c77a94fc3ac6a0b29a532055ad0ceb80adc  3939561
-bragantino/velas-bragantino-916.mp4                 2026-10-12  3321dcb914b7788b1471e2af322dd6438b65e7a628d6261ab14657853dc8fc8e  3928413
-chapecoense/velas-chapecoense.mp4                   2026-10-12  c71e8e5e3307c5df050dfe54fe8d623e7b879d2ce410b93ae4c94af69960fca9  5149111
-chapecoense/velas-chapecoense.gif                   2026-10-12  afd5264005ff0be46b9f1d6f500b121233c7de170c96a9190e6fc9d4adf741ad  6385884
-chapecoense/velas-chapecoense-miniatura.png         2026-10-12
-chapecoense/velas-chapecoense-youtube.md            2026-10-12
-chapecoense/velas-chapecoense-45.mp4                2026-10-12  9e3b34fa57b84b264792461f25407f21778e7c66c1404c1209d8cc77c4591f41  4033921
-chapecoense/velas-chapecoense-916.mp4               2026-10-12  2eafc79a054d4dd4fa155687af78764c77892a24c2bb86063665b31cc80d8a73  3981468
-chapecoense/barras-chapecoense.mp4                  2026-10-12  62a496f7476c94532a2fcb6f5d1ed1704530f7571e3c5bf4e3850538a02690b6  6735925
-chapecoense/barras-chapecoense-45.mp4               2026-10-12  19f1e7e35bdb458f7fb68a5c6c6adb549c429ffdcb2096bd412240ac9f98dd20  5751497
-chapecoense/barras-chapecoense-916.mp4              2026-10-12  c13662f172eb64bbb0e5e5686d08da6335b48fae6ca2b70cbb4de8a02400b9c8  5721296
-chapecoense/barras-chapecoense.gif                  2026-10-12  412c46593a18a67e742c6101ba0fdbe3d1ca69f08dcbcc80f35abc18c89cf37b  10322252
-chapecoense/barras-chapecoense-miniatura.png        2026-10-12
-chapecoense/barras-chapecoense-miniatura-18-pontos.png  2026-10-12
-chapecoense/barras-chapecoense-youtube.md           2026-10-12
-clube-do-remo/velas-clube-do-remo.mp4               2026-10-12  4220daa2ce52ab573116ed5eab6eb432f5af5cb18963f193b0fed2b45c74642c  5128876
-clube-do-remo/velas-clube-do-remo.gif               2026-10-12  0297250f14e74cd082e1dc11e9670a23c9e298904c43878e345ce2b8381efdb5  6450462
-clube-do-remo/velas-clube-do-remo-miniatura.png     2026-10-12
-clube-do-remo/velas-clube-do-remo-youtube.md        2026-10-12
-clube-do-remo/velas-clube-do-remo-45.mp4            2026-10-12  e154d673d587d29162669810d324dbea4c8f55ad32f01c5dcdcf674cc3e3cab0  4018748
-clube-do-remo/velas-clube-do-remo-916.mp4           2026-10-12  1af36f50f5b64635bd185bec23b766e3986538fe44de02d7b5f2d2bd3cadc246  4009770
-corinthians/velas-corinthians.mp4                   2026-10-12  d9252d5a83d8a945ed973214b303a7fc48a75fbb71767006af3f29284e3ddfe5  5122641
-corinthians/velas-corinthians.gif                   2026-10-12  f829d8dccc5609db8b58f996dabaf88b352251f2227f002a5de475c1109159f7  6501844
-corinthians/velas-corinthians-miniatura.png         2026-10-12
-corinthians/velas-corinthians-youtube.md            2026-10-12
-corinthians/velas-corinthians-45.mp4                2026-10-12  a02bf7e672c9e4d2b361f07d3cc8435d41f1f69dfd9ea1ec5a7ca3c725614939  3992994
-corinthians/velas-corinthians-916.mp4               2026-10-12  f62e8bee5fb369319c31ffad0eb3da7f11c1a6db0e5757ca118155769b104f22  3964933
-coritiba/velas-coritiba.mp4                         2026-10-12  64f4adaf4ab501498fa9c364a2b06af50c23025bf316858593fd81b40a71da48  5012401
-coritiba/velas-coritiba.gif                         2026-10-12  8248a699e111bf82cf7f693ede7211268c236ddb1d62af742836d50b8ac4c2e0  6425005
-coritiba/velas-coritiba-miniatura.png               2026-10-12
-coritiba/velas-coritiba-youtube.md                  2026-10-12
-coritiba/velas-coritiba-45.mp4                      2026-10-12  9f90e968537a5bd4b552fe9d8d0ac96501261a6d089cebe8d47bb66dafc1adbb  3922892
-coritiba/velas-coritiba-916.mp4                     2026-10-12  05f79602df7df019d6ad9cd93b5bb4db2d81e8c4495f1bbb34689a9f0502b7be  3896191
-cruzeiro/velas-cruzeiro.mp4                         2026-10-12  983edf2ae818c878cba9a2b1a73ec6ac4ca6725cb1b641f5f19d92f464b058b2  5090735
-cruzeiro/velas-cruzeiro.gif                         2026-10-12  eb014c6f82ebe094b58aeb4403a83bfc344dc48643a9446edf154d54cfd4510b  6341797
-cruzeiro/velas-cruzeiro-youtube.md                  2026-10-12
-cruzeiro/velas-cruzeiro-45.mp4                      2026-10-12  aae75c7ecbb635648b63454ba6061403eac43773b6e68c585ec9d62fc151b2b8  3954801
-cruzeiro/velas-cruzeiro-916.mp4                     2026-10-12  815b2464442828b3390b678a053ff78ee44d0f6883d54041012a3c5516235206  3923540
-cruzeiro/velas-cruzeiro-miniatura.png               2026-10-12
-flamengo/velas-flamengo.mp4                         2026-10-12  b683e06f91d0a9e23542b8af887b5f82f9fa982fede40f6b03dbb7fbaf648335  5099367
-flamengo/velas-flamengo.gif                         2026-10-12  cdb91c7ebf1d792f2243026f7cf48fe7258eb72304d753c27c09799faf305753  6407480
-flamengo/velas-flamengo-miniatura.png               2026-10-12
-flamengo/velas-flamengo-youtube.md                  2026-10-12
-flamengo/velas-flamengo-45.mp4                      2026-10-12  091701ee06f99acbebdc6eee054a67bab1204bfcdbf9eb6472466c0998fe65ec  3949990
-flamengo/velas-flamengo-916.mp4                     2026-10-12  743d5075d4f2d305cb7b883f2c5828bdfec606ebc3c846b5726111bbed781fd6  3936970
-flamengo/barras-flamengo.mp4                        2026-10-12  fa68670a7f7a6a18bc476b07ca9975c7652532f5007e88df63c66e5667616ac6  6737926
-flamengo/barras-flamengo-45.mp4                     2026-10-12  2e09daa750676d7857b4afe51e5717d9210bae997fdc604f3d37d8cfecd284b9  5750668
-flamengo/barras-flamengo-916.mp4                    2026-10-12  a74feae24b2b8c4e7973949e795cf7632738b4802d8bc82593a6943023f6f19a  5703210
-flamengo/barras-flamengo.gif                        2026-10-12  d90539dd8c12b84b8509dfc3707cabcbdf5d9ec84a4ac90d2f94050da1eef51b  10355200
-flamengo/barras-flamengo-miniatura.png              2026-10-12
-flamengo/barras-flamengo-miniatura-64-pontos.png    2026-10-12
-flamengo/barras-flamengo-youtube.md                 2026-10-12
-fluminense/velas-fluminense.mp4                     2026-10-12  e28b06ecc9928b932ac6b097590b3534edc44c5ebb3748323a5b8267da2c25cb  5054410
-fluminense/velas-fluminense.gif                     2026-10-12  774e0274cb62b91a045b6bee08409ee73e504fbaf6c5112add42a3c1a63b26ae  6462790
-fluminense/velas-fluminense-miniatura.png           2026-10-12
-fluminense/velas-fluminense-youtube.md              2026-10-12
-fluminense/velas-fluminense-45.mp4                  2026-10-12  29b0d6ea6aa7a7387bc0ded567bff472d841b4992559c6ffed2845fc18e11ccf  3932884
-fluminense/velas-fluminense-916.mp4                 2026-10-12  1f594d192a108bc091172fa3d358a644ed0eb256e5252529c216d9f91fe73e0f  3925818
-gremio/velas-gremio.mp4                             2026-10-12  1454b547d3410cbc45373a7d3d7dadba265ec14b259c84e41673d77b9eb4dadd  5060154
-gremio/velas-gremio.gif                             2026-10-12  3301354e290961139df52d8402e9f87f6139fdec047e81d49426f7d2bc0507f6  6233499
-gremio/velas-gremio-miniatura.png                   2026-10-12
-gremio/velas-gremio-youtube.md                      2026-10-12
-gremio/velas-gremio-45.mp4                          2026-10-12  4c4c82075b2cb0769dff1cd680e183cf70bacf3d3ccb21470d3d830fb03499f2  3958086
-gremio/velas-gremio-916.mp4                         2026-10-12  6a6de8bb797833a981d31a6c62843d4976ebc7f1e4d9eda705cf3724a4f9317e  3926249
-internacional/velas-internacional.mp4               2026-10-12  162d081065fb0aaa85db6c3b93db3fc56da23906ca69d0c6457a4633aa8ee056  5083706
-internacional/velas-internacional.gif               2026-10-12  5835028e7901c3cb655f44060c4677ab4bef08ab898fa8fa42d4f2681f38aa12  6509854
-internacional/velas-internacional-miniatura.png     2026-10-12
-internacional/velas-internacional-youtube.md        2026-10-12
-internacional/velas-internacional-45.mp4            2026-10-12  9e7aef97be744fd030ecd635c9cd92360cc85ff1214716423df5b81a8276f6a9  3963640
-internacional/velas-internacional-916.mp4           2026-10-12  4b9d98f9ec7a2d65d6011a4c740211378fa392e40d7c2e6bf004619e4819da15  3938085
-mirassol/velas-mirassol.mp4                         2026-10-12  692b4707a3525e69bce4c745b3e830f41acb6ce407c698bf7fd7c3e53a30326c  5047808
-mirassol/velas-mirassol.gif                         2026-10-12  a3613f4b8e69b938c2217aa5d00be87f6eda957770affc5bcf6b60f66050ee94  6194555
-mirassol/velas-mirassol-miniatura.png               2026-10-12
-mirassol/velas-mirassol-youtube.md                  2026-10-12
-mirassol/velas-mirassol-45.mp4                      2026-10-12  dafda9b719f1ecba8ceca34fbad1667d5f4aa3dd1a63c63b8fadad7a4d205dcc  3934101
-mirassol/velas-mirassol-916.mp4                     2026-10-12  d18f3477ebc36bdaf9882a5318d27f233fe339031ec1f353c9b8edde71175600  3901937
-palmeiras/velas-palmeiras.mp4                       2026-10-12  6f4995bfd5f53c8a20cbbc673421a7043ec844ecb774348d227144b8503582fa  4978888
-palmeiras/velas-palmeiras.gif                       2026-10-12  c740abf0ade4611d3735db8f0bb831ab774c6d4bbde0b3930410ac6ee8d5cbc9  6470044
-palmeiras/velas-palmeiras-miniatura.png             2026-10-12
-palmeiras/velas-palmeiras-youtube.md                2026-10-12
-palmeiras/velas-palmeiras-45.mp4                    2026-10-12  18f3629b2bf0c166415680dc7e911aaf976dcdd779a5cc287f92c92265c860a5  3890533
-palmeiras/velas-palmeiras-916.mp4                   2026-10-12  1d8daef1e7b857c77ce57ff5cd789dcdb1284c15936dbf03d61042027d59dda4  3862363
-santos/velas-santos.mp4                             2026-10-12  645100caded19ca9fcf07f0d148643733bc23a4c93ade9dfd97f66ab58c73fba  5140224
-santos/velas-santos.gif                             2026-10-12  d33c55ab2446838f94bd88c291bb01fa7c5ece394a2f97ccee63649ff5a67a57  6285447
-santos/velas-santos-miniatura.png                   2026-10-12
-santos/velas-santos-youtube.md                      2026-10-12
-santos/velas-santos-45.mp4                          2026-10-12  f2185a9771ac2922c355c78a3f98f345b66140f8f40dc5edf3dd9be2f13bf68e  4009937
-santos/velas-santos-916.mp4                         2026-10-12  904daf24a01bdef2c481018f051dd7fb401d65541ae9efd4c330740fa54c0708  3980594
-sao-paulo/velas-sao-paulo.mp4                       2026-10-12  d9a65e423fa3548481bafabb8f8f8d885d09141f214f67df793a6d85ca43b899  5107422
-sao-paulo/velas-sao-paulo.gif                       2026-10-12  31f57d71224e709adb543dc3a546dfbd905d7cd914016ace4060c20cfd56d614  6479017
-sao-paulo/velas-sao-paulo-miniatura.png             2026-10-12
-sao-paulo/velas-sao-paulo-youtube.md                2026-10-12
-sao-paulo/velas-sao-paulo-45.mp4                    2026-10-12  6276fa9bcd65d29904f65623dd2d24a6a52bf60d173738daac27588a178d02d0  3992345
-sao-paulo/velas-sao-paulo-916.mp4                   2026-10-12  5462c8023c6f0d881e4f0f139d7785b8250b0313ffbd4c8e3d7ffdfad72619e4  3962089
-vasco-da-gama/velas-vasco-da-gama.mp4               2026-10-12  dc9e79e2def952db428516511781fb9c1598c6fcd8f4c32ae8a5db8cf0634a37  5160130
-vasco-da-gama/velas-vasco-da-gama.gif               2026-10-12  a20a3ad3c17d3c7ce93331b4df7e4805eb50fed196a02c6c1bccab802aa18ba3  6484665
-vasco-da-gama/velas-vasco-da-gama-miniatura.png     2026-10-12
-vasco-da-gama/velas-vasco-da-gama-youtube.md        2026-10-12
-vasco-da-gama/velas-vasco-da-gama-45.mp4            2026-10-12  6c07a0b9ff8c5523ac87bbcd2840f48d2655d36761d749eca96fb76c70d2bbc9  4045009
-vasco-da-gama/velas-vasco-da-gama-916.mp4           2026-10-12  b6c1c8a3f11aa00e2265e8bd44af5663b054570125bdda7b29cf7baf8b0045a5  4018465
-vitoria/velas-vitoria.mp4                           2026-10-12  9967922cb0b76eadc9a0e00734b8659874df1b275d121f27ff9f1ad6d38a02b5  5042145
-vitoria/velas-vitoria.gif                           2026-10-12  1e71a79f36395fb72fd7c61dfc71930cec42c45e1c74ea6a24fcaab04d109c0e  6345113
-vitoria/velas-vitoria-miniatura.png                 2026-10-12
-vitoria/velas-vitoria-youtube.md                    2026-10-12
-vitoria/velas-vitoria-45.mp4                        2026-10-12  08cc399b26d1706ec613f7aeb325c73b1c2de5309d9f0c9178e48f3a21183cb5  3922483
-vitoria/velas-vitoria-916.mp4                       2026-10-12  02eaf47e154b670a76556d8a01e59774d0d3fe447d1f807bbb359a55fa376697  3892189
+athletico-pr/velas-athletico-pr.mp4                 2027-01-01  61af5d93c2b9d6284f71965000a981bcec407f13d47e32e6774f548fe9d26990  6221051
+athletico-pr/velas-athletico-pr.gif                 2027-01-01  124a8ae8734555b29b79dfb738bf4de30dc05d858c86525e27e93624bfaaaf77  7754022
+athletico-pr/velas-athletico-pr-miniatura.png       2027-01-01
+athletico-pr/velas-athletico-pr-youtube.md          2027-01-01
+athletico-pr/velas-athletico-pr-45.mp4              2027-01-01  299653354282a5a2d04c4132105459ff6ee8c140c2cdff4ac7ad7e9ad97333e8  4846954
+athletico-pr/velas-athletico-pr-916.mp4             2027-01-01  45951177fbc91ecaf44c3a5fd1b6884661f520b4e189810446a4eb634a4196a2  4863205
+atletico-mg/velas-atletico-mg.mp4                   2027-01-01  157644a5f4976a8fbed649766cb098c9329a47b90e636c411d111177a3cbdc43  6268888
+atletico-mg/velas-atletico-mg.gif                   2027-01-01  3316821754e9b460d124ec66f96bcc8d3e3b104018dfef2945a968b15804f2a8  7853968
+atletico-mg/velas-atletico-mg-miniatura.png         2027-01-01
+atletico-mg/velas-atletico-mg-youtube.md            2027-01-01
+atletico-mg/velas-atletico-mg-45.mp4                2027-01-01  7070d002e3193575615da65380b01583617ccdad2d074e8af348e131e8fdfb4a  4892233
+atletico-mg/velas-atletico-mg-916.mp4               2027-01-01  b635d50046f4ed8bccd23ab2dc1fd01d5015ad7639329e11f29de95e438e0512  4900024
+bahia/velas-bahia.mp4                               2027-01-01  39161421c0077d6266022788cda19eb1324c834a3acc051ee64803ac0bbe1ae5  6135543
+bahia/velas-bahia.gif                               2027-01-01  ed72f369968054e14e01259b09fc13dd3af5335e3dd985287076be5da22704f0  7789617
+bahia/velas-bahia-miniatura.png                     2027-01-01
+bahia/velas-bahia-youtube.md                        2027-01-01
+bahia/velas-bahia-45.mp4                            2027-01-01  55d85a1370c6a4fc3a64bd8d618675f4f60fdbb87beacab22e9364d2c25e734d  4746458
+bahia/velas-bahia-916.mp4                           2027-01-01  67f3e9c787b7c7428ec0b75e79bd0eface2256b568427eebe0ef2ee3be989fb6  4781042
+botafogo/velas-botafogo.mp4                         2027-01-01  4d596b4d0b473f970adc8fd571baaa4e6d2b93226f486eca060feaeff5da08cf  6366129
+botafogo/velas-botafogo.gif                         2027-01-01  0a939145979cface505287ac24a96de58f9e73f4c7c7204f9d9d4f5be51acd0c  8037380
+botafogo/velas-botafogo-miniatura.png               2027-01-01
+botafogo/velas-botafogo-youtube.md                  2027-01-01
+botafogo/velas-botafogo-45.mp4                      2027-01-01  34608c68e94822e0419f0789ce71cb9a36805c6346c4f947b74c8a219026ec51  4914104
+botafogo/velas-botafogo-916.mp4                     2027-01-01  a9fd4ddf87f24c820a384db18976900d07206f4a34498762711fe1747179cb0b  4953173
+bragantino/velas-bragantino.mp4                     2027-01-01  75e6f628f53340072baf456209b60445f10f7785b0cfbf354880f0c85860d9a6  6209005
+bragantino/velas-bragantino.gif                     2027-01-01  1bec53e7b909a48a84a086d5a800d0574410f763798b039ecbfc8a864779d724  7843822
+bragantino/velas-bragantino-miniatura.png           2027-01-01
+bragantino/velas-bragantino-youtube.md              2027-01-01
+bragantino/velas-bragantino-45.mp4                  2027-01-01  5c4eeeb8bc446294abce5a584481142e96e6a57c053f5737c23266e17f175478  4846174
+bragantino/velas-bragantino-916.mp4                 2027-01-01  4fe337082e584e7c30ce7c5c9238a708a82b50cd282d085ddc93b1c08e593706  4875726
+chapecoense/velas-chapecoense.mp4                   2027-01-01  35986bb255b207481b5ee9c2e5bc91ceffcec5fdb83f2c7a89db4be3ed1a36ec  6333373
+chapecoense/velas-chapecoense.gif                   2027-01-01  dffd17cb565c59ec92a19b178f89daa7ae36791abff9e646149dc89cc9febab8  7921257
+chapecoense/velas-chapecoense-miniatura.png         2027-01-01
+chapecoense/velas-chapecoense-youtube.md            2027-01-01
+chapecoense/velas-chapecoense-45.mp4                2027-01-01  31a1e613b237bb99d46373945dc4666a4cde9ad9fc8ab6e4d1b76b148b63a122  4954518
+chapecoense/velas-chapecoense-916.mp4               2027-01-01  7b592c8d14ddf31312e6398e92c0edb9a542089c26853dc439bb53196563383f  4975342
+chapecoense/barras-chapecoense.mp4                  2027-01-01  38f37e30f5431e9c8b94f1b68845c0faa3d3ec3647b55a62814b4f4eefd2095c  8361960
+chapecoense/barras-chapecoense-45.mp4               2027-01-01  a232e41bac02e3c4bf5679b237a7ce37d9d0af68a3a374fd117dc79a4f1de4b1  7229171
+chapecoense/barras-chapecoense-916.mp4              2027-01-01  3863f764dd647c83ab910d5b837a6e583dbea51c20f919537ccc1d0738584051  7147486
+chapecoense/barras-chapecoense.gif                  2027-01-01  e0fcf8972e56d81cd407e26c943aab08fc0da7526091b3a5a115bdb7159e4ed6  12529071
+chapecoense/barras-chapecoense-miniatura.png        2027-01-01
+chapecoense/barras-chapecoense-miniatura-25-pontos.png  2027-01-01
+chapecoense/barras-chapecoense-youtube.md           2027-01-01
+clube-do-remo/velas-clube-do-remo.mp4               2027-01-01  da74695e9cb5867e1d4e972c4950ff0a492dce410f1ee751263f15e4d855553b  6312595
+clube-do-remo/velas-clube-do-remo.gif               2027-01-01  73e747af68c7d6194a8cb3cb3bc998f309823c5b80d0100c32ec5d6b701393ca  7797052
+clube-do-remo/velas-clube-do-remo-miniatura.png     2027-01-01
+clube-do-remo/velas-clube-do-remo-youtube.md        2027-01-01
+clube-do-remo/velas-clube-do-remo-45.mp4            2027-01-01  41fcb6494ebdcc9296930978696d3abb75ce5ca6c2af1c518fd6a2e0945eec01  4929327
+clube-do-remo/velas-clube-do-remo-916.mp4           2027-01-01  c30f7ce99f08d9352948877a42be9c231c2ec0137e00e5204d0d186f69ed5ad9  4938092
+corinthians/velas-corinthians.mp4                   2027-01-01  062a67aad6745003f51c0f17eb9155cfae03c3c565a25dc41bc9b2f51fedc311  6318524
+corinthians/velas-corinthians.gif                   2027-01-01  ef50de76512784a0430fdea43ba8c145dd02c7a9ffc286722060ce1ffb5c9092  8003746
+corinthians/velas-corinthians-miniatura.png         2027-01-01
+corinthians/velas-corinthians-youtube.md            2027-01-01
+corinthians/velas-corinthians-45.mp4                2027-01-01  844ef68dfa222bd104dc8e57b4668f4805d349d59721e91040af9b81e7d6b372  4921976
+corinthians/velas-corinthians-916.mp4               2027-01-01  ed04e4f5c825f375b30ce93aea50c0dc5b32682f9d9e72faf45c7244d4a3c55c  4924670
+coritiba/velas-coritiba.mp4                         2027-01-01  83def515825ef60b3ff6b5382e14f5fa441720d598970e61b2ff52c5b2499fc3  6163893
+coritiba/velas-coritiba.gif                         2027-01-01  f408653b72d82b6af0811793ab0f441b6b1e29576ceb62e844c2f0fb40abb7ca  7950346
+coritiba/velas-coritiba-miniatura.png               2027-01-01
+coritiba/velas-coritiba-youtube.md                  2027-01-01
+coritiba/velas-coritiba-45.mp4                      2027-01-01  771955ac53590d5ec3d5a714be7b4e99b2881d7dc00d508ed7aebc80465b6022  4814683
+coritiba/velas-coritiba-916.mp4                     2027-01-01  c94826e51101bc2a89dda5d09d36064ad1c122b8e13bf67e68c6f9dcdfc946b5  4817342
+cruzeiro/velas-cruzeiro.mp4                         2027-01-01  1e416455fb9dba76ce2b07455a85ec42df61a4239db0160e1c81a7271955a8eb  6232982
+cruzeiro/velas-cruzeiro.gif                         2027-01-01  db554860b86f3c4c6c6ed478559abae5a80e009dfad2fe67547409376e8c5f61  7862850
+cruzeiro/velas-cruzeiro-youtube.md                  2027-01-01
+cruzeiro/velas-cruzeiro-45.mp4                      2027-01-01  fc2fca83fa59621dd2ddb0f2423df6a63124c62c9cefd86b2c1ca0ea7afacf64  4851680
+cruzeiro/velas-cruzeiro-916.mp4                     2027-01-01  40df5f0d00b5d5303830fc33320d3481f720a83a63181dc972b0463d8e499c67  4880194
+cruzeiro/velas-cruzeiro-miniatura.png               2027-01-01
+flamengo/velas-flamengo.mp4                         2027-01-01  933e4eb80d1c21ded78ec430f0123c02a93418dae54e2db9f91f7faa1bf29030  6196528
+flamengo/velas-flamengo.gif                         2027-01-01  c84281ccd5426f70d006248ffc07c4b900e4f2aa146a9f8c71e6c98ccd31bf70  7919185
+flamengo/velas-flamengo-miniatura.png               2027-01-01
+flamengo/velas-flamengo-youtube.md                  2027-01-01
+flamengo/velas-flamengo-45.mp4                      2027-01-01  7e479d432e417c4a094d24e6e0d7a28128ebe8e41c885040c42ff000d3d05663  4808747
+flamengo/velas-flamengo-916.mp4                     2027-01-01  6eea4259fe5eeb3a9b03c5cc0b11630b7f1a3a869a52b25eabf00414fd48723a  4857496
+flamengo/barras-flamengo.mp4                        2027-01-01  28e98109721e68ee50c680fd3843eab49d7ec3414600eef7f1690a3474ab2580  8370947
+flamengo/barras-flamengo-45.mp4                     2027-01-01  4b68c0a01fdc0f982539b8b330c29c50d4634a6f181cdf0b1e680b4946e3307d  7223918
+flamengo/barras-flamengo-916.mp4                    2027-01-01  3e2d55b00815230b7051d8d87837363e06e1a0fa2c9a59216ff40c4912ae83f8  7146013
+flamengo/barras-flamengo.gif                        2027-01-01  b77af07b1da3477d0ae4c9bbe1cc1dbacc79f41c3fd666628f1862cc440668bd  12870665
+flamengo/barras-flamengo-miniatura.png              2027-01-01
+flamengo/barras-flamengo-miniatura-82-pontos.png    2027-01-01
+flamengo/barras-flamengo-youtube.md                 2027-01-01
+fluminense/velas-fluminense.mp4                     2027-01-01  0aa9b1aed308fd414936e84d0ea7fb100148bbfc644f386ecf9eb9adf4e1af36  6191946
+fluminense/velas-fluminense.gif                     2027-01-01  bb6763f78274fd7475ba358dc39a4f90a2f5137c7e74fe4d1faf9b906d7e818a  8041826
+fluminense/velas-fluminense-miniatura.png           2027-01-01
+fluminense/velas-fluminense-youtube.md              2027-01-01
+fluminense/velas-fluminense-45.mp4                  2027-01-01  be17bb691a5826ae5261273393562d91bef94d3ba02d9e2687146fa3988a9ae5  4810519
+fluminense/velas-fluminense-916.mp4                 2027-01-01  b7fc8a8a2251d8f86f0db1feb8c1e18566a7d871bbbd6569ec706df209908735  4827368
+gremio/velas-gremio.mp4                             2027-01-01  615e4e860459ad6a5e612912f26c10fb33b081693811ad54806505bb55bb321a  6227275
+gremio/velas-gremio.gif                             2027-01-01  07c0038f53381535bd74dae527c98fa79e4eeb846396e11a594e8d12d50d3763  7715618
+gremio/velas-gremio-miniatura.png                   2027-01-01
+gremio/velas-gremio-youtube.md                      2027-01-01
+gremio/velas-gremio-45.mp4                          2027-01-01  6fac795e2048cbe874483109cefb49d293f27573823a4a1cbefbcbd613636cd3  4881259
+gremio/velas-gremio-916.mp4                         2027-01-01  a87c42be18ea0eae442628b348be1eacbb4bff690fc3e01d52ff5f2b1e3479e4  4854631
+internacional/velas-internacional.mp4               2027-01-01  964e4e33136d5837e0cd6b87ae834b052e830fa3f5d4321f7f78699e55e1f34f  6227509
+internacional/velas-internacional.gif               2027-01-01  a51c094f679c910373f6a18daa79617cbce640fe86e03b20629e8d6b4fa9b84f  7908806
+internacional/velas-internacional-miniatura.png     2027-01-01
+internacional/velas-internacional-youtube.md        2027-01-01
+internacional/velas-internacional-45.mp4            2027-01-01  abffb0634fe600c95ad28fc490bc14ab23d1b4f0893ac17745d0df963ef05f93  4856160
+internacional/velas-internacional-916.mp4           2027-01-01  1205b1e97c5b37729fbd95f8ea53b45a81e15424debcf2df08d93cde5e64ad25  4859268
+mirassol/velas-mirassol.mp4                         2027-01-01  87d3aa3c45e871b09acebff3dd35490ff541db51ad5ffe38e4317563c220b468  6210021
+mirassol/velas-mirassol.gif                         2027-01-01  74579d912c034a81ca03ce4a0eecd072ca978bebdf05288334d32711e04dd674  7679223
+mirassol/velas-mirassol-miniatura.png               2027-01-01
+mirassol/velas-mirassol-youtube.md                  2027-01-01
+mirassol/velas-mirassol-45.mp4                      2027-01-01  fb34434471e1210a7dd06ab3008a6ed6915e2560be0cf1754982127f0aea11a8  4849094
+mirassol/velas-mirassol-916.mp4                     2027-01-01  27f0649b739fe0e6398974d2828568ff5ad6af284cfb4167ba0814f8ab1bf621  4844030
+palmeiras/velas-palmeiras.mp4                       2027-01-01  057baee5ff25b5437ffc41a71db07740bde7a72728f3cbe81cdaf3d3ec774f9e  6104153
+palmeiras/velas-palmeiras.gif                       2027-01-01  7bc05e51d2b124262d859295f4c2cbf4a554347f79af5caae7c54d10eec55703  7784273
+palmeiras/velas-palmeiras-miniatura.png             2027-01-01
+palmeiras/velas-palmeiras-youtube.md                2027-01-01
+palmeiras/velas-palmeiras-45.mp4                    2027-01-01  b2a955e8c64c007bbd42cc4546c0c66ecab51cd99ef678b758120f40469f80ec  4737156
+palmeiras/velas-palmeiras-916.mp4                   2027-01-01  f7ae88793629bca2068ec7c96308bb8fc8fee533edef343b2212ef67973a2029  4765709
+santos/velas-santos.mp4                             2027-01-01  6eb19c00671c6bcb7814e08c88fd21d4a61e90ed3c41cd32215455fd9dc121aa  6293801
+santos/velas-santos.gif                             2027-01-01  a3d2fb3db16bdda28eb0367ecd7a0e7f616a4b8536c331aec4627d7118315ea4  7835086
+santos/velas-santos-miniatura.png                   2027-01-01
+santos/velas-santos-youtube.md                      2027-01-01
+santos/velas-santos-45.mp4                          2027-01-01  8e6161e85ccfb66510a3a8be66763b429e3c56ecac495ad10555c66d06de0a4d  4872830
+santos/velas-santos-916.mp4                         2027-01-01  e0636a7474e6a0b824ff8a51d8ead05736acefcd425472d5a51d0d98ee4fdd15  4914000
+sao-paulo/velas-sao-paulo.mp4                       2027-01-01  4ed11784a9fc3029b209ffeb19d6390ac17c95961452e7cce9377c02f8964a1e  6297798
+sao-paulo/velas-sao-paulo.gif                       2027-01-01  d069b92693848cd6adf52de9cbbd0f6132d52ae9be2a3a1c1c0a8cc53b18395b  7894707
+sao-paulo/velas-sao-paulo-miniatura.png             2027-01-01
+sao-paulo/velas-sao-paulo-youtube.md                2027-01-01
+sao-paulo/velas-sao-paulo-45.mp4                    2027-01-01  15ae448a9c9d1df6290fc6fc16c266f72bb2d2725e7264957d08038b0ab8ff86  4889058
+sao-paulo/velas-sao-paulo-916.mp4                   2027-01-01  f04fe21c7f7a8bddd8e3aa3ac56e05ecaf2945e87526e73eabd26ab4c62c0315  4885361
+vasco-da-gama/velas-vasco-da-gama.mp4               2027-01-01  5a0975083b236047b976759c48b2db50028946b9d4e492cde75b8b5cba67a75e  6350504
+vasco-da-gama/velas-vasco-da-gama.gif               2027-01-01  add1f2371811e6f16de22495078edc5583b3ca9af241c91bd6f9c93e16f8af9e  7893471
+vasco-da-gama/velas-vasco-da-gama-miniatura.png     2027-01-01
+vasco-da-gama/velas-vasco-da-gama-youtube.md        2027-01-01
+vasco-da-gama/velas-vasco-da-gama-45.mp4            2027-01-01  e2785c230ce08a5456d5842a9030142d0b7b81ee495c39f3f55464bc5efcbb4c  4964539
+vasco-da-gama/velas-vasco-da-gama-916.mp4           2027-01-01  eaec053b8f740be2dcd7981f7e2394ceeb78b7f7d099f779d539bb0d27b2091e  5008786
+vitoria/velas-vitoria.mp4                           2027-01-01  14bb28cdd15b9a10857b02c9ed27fcc021b82333da45eb32cb0fb0866922a794  6185759
+vitoria/velas-vitoria.gif                           2027-01-01  6eb780fecc3b5df7195811a18f80b1c314bd404dbbf2e63394e9d8e2e379cfa8  7914255
+vitoria/velas-vitoria-miniatura.png                 2027-01-01
+vitoria/velas-vitoria-youtube.md                    2027-01-01
+vitoria/velas-vitoria-45.mp4                        2027-01-01  82ed243a96236c5dcebb2efc7d4ff48ccfe4acb6d7cbc2d1d87912919b0bbd67  4815195
+vitoria/velas-vitoria-916.mp4                       2027-01-01  017e0049bd7e69b5f8599aa0403c83fd887bb4a96985fa09ab5e845aca2a4647  4783845

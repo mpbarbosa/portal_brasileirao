@@ -1,7 +1,7 @@
 # YouTube — a corrida das barras, o corte do torcedor da Chapecoense
 
 Texto que acompanha [`barras-chapecoense.mp4`](barras-chapecoense.mp4)
-(1920×1080, 60fps, 32s), os dois cortes verticais e as duas capas ao lado dele.
+(1920×1080, 60fps, 39s), os dois cortes verticais e as duas capas ao lado dele.
 
 **É o mesmo desenho do [`barras-20-clubes`](../divisao/barras-20-clubes-youtube.md),
 com os vinte clubes e os mesmos números** — o que muda é que um deles fica
@@ -16,18 +16,18 @@ inteira, e prometer um clube entrega vinte.
 - **Tags:** até 500 caracteres somados. A lista abaixo usa 252, medidos com as
   vírgulas e os espaços exatamente como estão no bloco.
 - **Sem capítulos:** o YouTube exige pelo menos três, o primeiro em 00:00 e cada
-  um com 10s. Um vídeo de 32s comporta exatamente três capítulos de 10s, e não
+  um com 10s. Um vídeo de 39s comporta exatamente três capítulos de 10s, e não
   vale a pena.
 - **O corte 9:16 serve o Short E o Reels**, e é o mesmo arquivo. O Short entra
   como upload separado, com o título curto abaixo — a descrição longa não é lida
   ali.
 
-> **Os números aqui saem de `scripts/manim/pontos.json`, rodada 30, snapshot de
-> 2026-10-12.** Eles **envelhecem**: um `sync-seed-data` seguido de
+> **Os números aqui saem de `scripts/manim/pontos.json`, rodada 38, snapshot de
+> 2027-01-01.** Eles **envelhecem**: um `sync-seed-data` seguido de
 > `sync-rank-history` e uma reexportação movem o vídeo e as capas, e este arquivo
 > não é regerado por nada. Reconferir antes de publicar, contra o JSON e não
-> contra esta página. **A distância para o 19º e para fora do Z4 é o mais
-> perecível**: duas vitórias mudam metade destas linhas.
+> contra esta página. O campeonato está encerrado, então só uma
+> correção de súmula move estes números.
 
 **Este é o primeiro corte de torcedor de um clube que NÃO lidera**, e isso muda
 o tom de tudo abaixo. A nota de fecho da cena fala do clube do foco e de quem
@@ -42,7 +42,7 @@ deboche. Quem assiste a este corte é o torcedor da Chapecoense.
 Recomendado (76 caracteres):
 
 ```
-A corrida da Chapecoense no Brasileirão 2026: 30 rodadas contra os outros 19
+A corrida da Chapecoense no Brasileirão 2026: 38 rodadas contra os outros 19
 ```
 
 Abre pelo clube e pelo formato, e não pela lanterna — o torcedor já sabe onde a
@@ -52,9 +52,9 @@ daqui a três meses e achar que os números estão errados.
 
 | | título | caracteres | ângulo |
 |---|---|---|---|
-| 2 | `Chapecoense no Brasileirão 2026: a luta contra o Z4 rodada a rodada, em barras` | 78 | a briga que ainda está aberta |
-| 3 | `A Chapecoense contra a divisão: o Brasileirão 2026 em 30 rodadas e 32 segundos` | 78 | o formato e a duração; ajuda a retenção |
-| 4 | `3 vitórias em 28 jogos: a Chapecoense contra a divisão no Brasileirão 2026` | 74 | o número duro; só se o canal aceitar o tom |
+| 2 | `Chapecoense no Brasileirão 2026: a luta contra o Z4 rodada a rodada, em barras` | 78 | a briga, do começo ao fim |
+| 3 | `A Chapecoense contra a divisão: o Brasileirão 2026 em 38 rodadas e 39 segundos` | 78 | o formato e a duração; ajuda a retenção |
+| 4 | `5 vitórias em 38 jogos: a Chapecoense contra a divisão no Brasileirão 2026` | 74 | o número duro; só se o canal aceitar o tom |
 
 ### Para o Short (9:16)
 
@@ -62,7 +62,7 @@ Recomendado (54 caracteres). Um Short é lido numa linha e no meio de um feed,
 então ele abre pelo clube e pelo formato:
 
 ```
-A corrida da Chapecoense no Brasileirão em 32s #Shorts
+A corrida da Chapecoense no Brasileirão em 39s #Shorts
 ```
 
 ## Descrição
@@ -70,16 +70,16 @@ A corrida da Chapecoense no Brasileirão em 32s #Shorts
 ```
 A Chapecoense rodada a rodada contra os outros dezenove: a barra verde-água é a dela, o comprimento são os pontos e a altura é a colocação — então dá para acompanhar cada ultrapassagem como movimento, e não como duas curvas se cruzando.
 
-Dados até 12/10/2026 (30ª rodada):
-• Chapecoense — 20º, 18 pontos em 28 jogos (3 vitórias, 9 empates, 16 derrotas)
-• Na lanterna desde a 12ª rodada, 19 rodadas seguidas
-• 21 jogos sem vencer, da 2ª à 23ª rodada
-• Duas vitórias entre a 24ª e a 26ª e um empate na 28ª: de 11 para 18 pontos
-• Desde então, um 0x4 em Salvador na 29ª — e a 30ª ainda por jogar
-• Clube do Remo — 19º, 25 pontos, com dois jogos a mais
-• Corinthians — 16º e primeiro fora do Z4, 32 pontos
+Dados até 01/01/2027 (38ª rodada, campeonato encerrado):
+• Chapecoense — 20º, 25 pontos em 38 jogos (5 vitórias, 10 empates, 23 derrotas)
+• Na lanterna desde a 12ª rodada, 27 rodadas seguidas
+• 22 jogos sem vencer, da 2ª à 23ª rodada
+• Quatro vitórias da 24ª em diante: de 11 para 25 pontos
+• No fim, 3x0 no Palmeiras, vice-campeão, e 0x0 com o Flamengo, campeão
+• Clube do Remo — 19º, 32 pontos
+• Mirassol — 16º e primeiro fora do Z4, 44 pontos
 
-A reação está no fim do vídeo e já perdeu força: a barra que ficou parada por metade da temporada volta a crescer entre a 24ª e a 28ª, e para outra vez.
+A reação está na parte final do vídeo: a barra que quase não andou no meio da temporada volta a crescer na 24ª, e mais da metade dos pontos vem dali em diante.
 
 O desenho é a divisão inteira e não só a Chapecoense — o que muda neste corte é que a linha dela fica marcada em todo quadro, inclusive nas rodadas do meio da tabela, que é exatamente quando ninguém acha o próprio time num gráfico de vinte barras.
 
@@ -87,7 +87,7 @@ A ressalva do começo: nas primeiras rodadas vários clubes estão empatados em 
 
 Por que o eixo dos pontos NÃO se reescala a cada rodada, que é o contrário do que quase toda corrida de barras faz: reescalando, as barras ficam sempre compridas e um clube pode subir no desenho estando parado. Com o eixo fixo, uma barra que cresce é um clube que pontuou, e duas rodadas quaisquer do vídeo podem ser comparadas entre si. O preço é que a 1ª rodada são vinte tocos — que é o que a 1ª rodada é.
 
-Os filetes marcam o G4 e o Z4. Nem todos os clubes têm o mesmo número de jogos neste recorte, e por isso a linha do fecho diz sobre quantos jogos a Chapecoense chegou aos 18 — e que o Remo, logo acima, tem dois jogos a mais.
+Os filetes marcam o G4 e o Z4. Com a temporada encerrada, os vinte clubes têm os mesmos 38 jogos, e as barras do último quadro são a tabela final.
 
 Nenhum número foi digitado à mão. A animação lê o mesmo histórico de classificação que alimenta o Portal Brasileirão, então um valor errado aqui estaria errado no site também.
 
@@ -114,9 +114,9 @@ chapecoense, chape, verdão do oeste, brasileirão, brasileirão 2026, série a,
 | `barras-chapecoense-45.mp4` | Instagram (feed) | 4:5; o feed não sobrepõe nada, então cabe o desenho inteiro |
 | `barras-chapecoense.gif` | Reddit · README · issue · chat | toca sozinho onde não há player; ver `docs/post-reddit.md` |
 | `barras-chapecoense-miniatura.png` | capa do YouTube | os seis primeiros, a lacuna e a linha da Chapecoense marcada — a capa que diz de quem é o corte |
-| `barras-chapecoense-miniatura-18-pontos.png` | capa alternativa | a história: o clube, os pontos e a distância para o 19º |
+| `barras-chapecoense-miniatura-25-pontos.png` | capa alternativa | a história: o clube, os pontos e a distância para o 19º |
 
-**A capa alternativa se chama `18-pontos` e não `60-pontos` como a do Flamengo**:
+**A capa alternativa se chama `25-pontos` e não `82-pontos` como a do Flamengo**:
 ela estampa o *sujeito do corte*, e o nome sai do número que ela mostra. Diferente
 da do Flamengo, ela não coincide com a do `barras-20-clubes`, que estampa o líder.
 
