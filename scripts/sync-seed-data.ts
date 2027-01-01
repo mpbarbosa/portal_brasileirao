@@ -25,6 +25,7 @@ import path from "node:path";
 import { clubAddress, duplicateClubKeys, officialSiteUrl } from "@/club-core";
 import {
   clubFromTeam,
+  forSeason,
   mapMatch,
   mapScorers,
   mapSquads,
@@ -77,13 +78,6 @@ const seasonArgument = (): string | null => {
 
 const SEASON = seasonArgument();
 
-const forSeason = (url: string): string => {
-  if (!SEASON) return url;
-  const target = new URL(url);
-  target.searchParams.set("season", SEASON);
-  return target.toString();
-};
-
 const get = async <T>(url: string): Promise<T> => {
   const response = await fetch(url, { headers: { "X-Auth-Token": TOKEN } });
   if (!response.ok) {
@@ -113,9 +107,9 @@ const stateFrom = (address: string | null | undefined): string | null =>
 
 const ts = (value: string) => JSON.stringify(value);
 
-const teamsPayload = await get<SeedTeamsResponse & TeamsResponse>(forSeason(teamsUrl(COMPETITION)));
-const matchesPayload = await get<MatchesResponse>(forSeason(matchesUrl(COMPETITION)));
-const scorersPayload = await get<ScorersResponse>(forSeason(scorersUrl(COMPETITION)));
+const teamsPayload = await get<SeedTeamsResponse & TeamsResponse>(forSeason(teamsUrl(COMPETITION), SEASON));
+const matchesPayload = await get<MatchesResponse>(forSeason(matchesUrl(COMPETITION), SEASON));
+const scorersPayload = await get<ScorersResponse>(forSeason(scorersUrl(COMPETITION), SEASON));
 
 /** Club plus the state parsed from the address, which the API has no field for. */
 interface SeedClub extends Omit<Club, "state"> {

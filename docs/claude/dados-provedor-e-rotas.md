@@ -122,6 +122,14 @@ carrying a second copy of the hour.
 
 ## The provider regresses individual records, and the app remembers
 
+**Every competition request names its season**, read off the seed by `seasonOf` and
+set by `forSeason`. On 2027-01-01 the provider's default alternated between 2026
+and 2027 within a minute, and the 2027 answers were well formed — twenty clubs on
+zero points, no scorer, no squad — so they were served as live. The site now moves
+to the next championship when a `sync-seed-data` for it is committed, and not
+before. `tests/server-season.test.ts` runs the real server to hold all four feeds
+to it.
+
 **football-data serves fixture records that go backwards**, and this is not a
 staleness the cache above can absorb — it is upstream contradicting itself.
 Measured 2026-08-31, one URL, one token, four minutes apart:

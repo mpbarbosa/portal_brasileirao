@@ -47,6 +47,31 @@ export const matchesUrl = (competition: string = BSA_COMPETITION): string =>
 export const teamsUrl = (competition: string = BSA_COMPETITION): string =>
   `${FOOTBALL_DATA_BASE}/competitions/${competition}/teams`;
 
+/**
+ * The season a fixture list belongs to, as the year football-data names it by:
+ * the one its first kickoff falls in. Null for an empty list.
+ */
+export const seasonOf = (matches: Pick<Match, "kickoff">[]): string | null => {
+  const first = matches.map((match) => match.kickoff).sort()[0];
+  return first ? first.slice(0, 4) : null;
+};
+
+/**
+ * The same request, for one named season rather than whichever upstream calls
+ * current.
+ *
+ * Measured 2027-01-01: the default alternated between 2026 and 2027 within a
+ * minute. The 2027 answers were well formed — twenty clubs on zero points, no
+ * scorer, no squad — so nothing refused them and production served them as
+ * live. `?season=2026` answered with the whole season throughout.
+ */
+export const forSeason = (url: string, season: string | null): string => {
+  if (!season) return url;
+  const target = new URL(url);
+  target.searchParams.set("season", season);
+  return target.toString();
+};
+
 /** A single person. One request each, so callers must cache. */
 export const personUrl = (id: string): string =>
   `${FOOTBALL_DATA_BASE}/persons/${encodeURIComponent(id)}`;

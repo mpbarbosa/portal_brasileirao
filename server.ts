@@ -25,12 +25,14 @@ import {
   mapScorers,
   mapSquads,
   requireStandings,
+  forSeason,
   matchesUrl,
   isNoSuchResource,
   isPersonId,
   personUrl,
   ProviderStatusError,
   scorersUrl,
+  seasonOf,
   standingsUrl,
   teamsUrl,
   type MatchesResponse,
@@ -339,6 +341,20 @@ const fetchFromProvider = async <T>(url: string): Promise<T> => {
 };
 
 /**
+ * The season every competition request names: the one the committed seed holds.
+ *
+ * Derived rather than configured, so the live site and its fallback cannot
+ * describe different championships, and the app moves to the next one when a
+ * `sync-seed-data` is committed — not when the provider's default happens to
+ * change. See `forSeason` for what that default did.
+ */
+const SEASON = seasonOf(SEED_MATCHES);
+
+/** A competition-wide request, which must always name its season. `personUrl`
+ *  has none and goes through `fetchFromProvider` directly. */
+const fetchSeason = <T>(url: string): Promise<T> => fetchFromProvider<T>(forSeason(url, SEASON));
+
+/**
  * Cache-then-network with a breaker in front: a warm entry short-circuits, an
  * open breaker skips the call entirely, and any failure degrades to the seed
  * rather than surfacing a 500. The order is `fillStep`'s; this does the I/O.
@@ -459,7 +475,7 @@ const loadStandings = (): Promise<ApiEnvelope<StandingsRow[]>> =>
     async () => {
       // `requireStandings` refuses a 2xx with an empty table rather than
       // caching a Classificação with no rows as live. See its comment.
-      const rows = requireStandings(await fetchFromProvider<StandingsResponse>(standingsUrl()));
+      const rows = requireStandings(await fetchSeason<StandingsResponse>(standingsUrl()));
       // Same gap as fixtures: the standings payload has no website either.
       const enriched = withClubCorrections(
         withClubDetails(
@@ -528,7 +544,7 @@ const loadMatches = async (): Promise<ApiEnvelope<MatchesPayload>> => {
   if (step.kind === "cached") return envelope(step.entry.value, "football-data", step.entry.storedAt);
 
   try {
-    const raw = await fetchFromProvider<MatchesResponse>(matchesUrl());
+    const raw = await fetchSeason<MatchesResponse>(matchesUrl());
     // Upstream regresses individual records — a finished match comes back as
     // TIMED with no score, sometimes stamped older than the copy it destroys
     // and sometimes newer — so what this fill returned is not automatically
@@ -1241,7 +1257,7 @@ const loadScorers = (): Promise<ApiEnvelope<Scorer[]>> =>
     SCORERS_CACHE_TTL_MS,
     async () =>
       withScorerNames(
-        mapScorers(await fetchFromProvider<ScorersResponse>(scorersUrl())),
+        mapScorers(await fetchSeason<ScorersResponse>(scorersUrl())),
         PLAYER_OVERRIDES,
       ),
     () => withScorerNames(SEED_SCORERS, PLAYER_OVERRIDES),
@@ -1265,7 +1281,7 @@ const loadSquads = (): Promise<ApiEnvelope<Squad[]>> =>
     "squads",
     SQUADS_CACHE_TTL_MS,
     async () => {
-      const squads = mapSquads(await fetchFromProvider<TeamsResponse>(teamsUrl()));
+      const squads = mapSquads(await fetchSeason<TeamsResponse>(teamsUrl()));
       const enriched = withClubCorrections(
         withClubDetails(
           squads.map((squad) => squad.club),

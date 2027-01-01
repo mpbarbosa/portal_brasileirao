@@ -5,6 +5,7 @@ import {
   authHeaders,
   clubFromTeam,
   coachName,
+  forSeason,
   clubsFromMatches,
   mapMatch,
   mapMatches,
@@ -21,6 +22,7 @@ import {
   requireFixtures,
   requireStandings,
   scorersUrl,
+  seasonOf,
   standingsUrl,
   teamsUrl,
 } from "@/football-data-core";
@@ -34,6 +36,21 @@ test("builds Série A URLs and the token header", () => {
   assert.equal(teamsUrl(), "https://api.football-data.org/v4/competitions/BSA/teams");
   assert.equal(matchesUrl("BSB"), "https://api.football-data.org/v4/competitions/BSB/matches");
   assert.deepEqual(authHeaders("abc123"), { "X-Auth-Token": "abc123" });
+});
+
+test("names a season on a URL, keeping the query it already had", () => {
+  assert.equal(
+    forSeason(scorersUrl(), "2026"),
+    "https://api.football-data.org/v4/competitions/BSA/scorers?limit=20&season=2026",
+  );
+  assert.equal(forSeason(matchesUrl(), null), matchesUrl());
+});
+
+test("a season is the year of its first kickoff, in whatever order it is listed", () => {
+  const at = (kickoff: string) => ({ kickoff });
+  // 2020 was played into February 2021 and football-data calls it 2020.
+  assert.equal(seasonOf([at("2021-02-25T00:30:00Z"), at("2020-08-08T22:00:00Z")]), "2020");
+  assert.equal(seasonOf([]), null);
 });
 
 test("collapses the upstream status vocabulary onto the app's", () => {
