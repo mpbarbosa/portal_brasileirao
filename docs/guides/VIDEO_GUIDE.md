@@ -174,7 +174,7 @@ A published video is several files, and `ls docs/medias/<club>/` is the count:
 |---|---|
 | `<name>.mp4` | always |
 | `<name>-45.mp4`, `<name>-916.mp4` | only for Instagram |
-| `<name>.gif` (960×540, 15 fps, from the committed mp4) | always, **except** beside a vertical cut |
+| `<name>.gif` (960×540, 15 fps, from the delivered mp4) | always, **except** beside a vertical cut |
 | `<name>-miniatura*.png` (1280×720) | only when the first seconds are empty — `thumbnail*.ts`, which needs Playwright's Chromium and not Manim |
 | `<name>-youtube.md` | before uploading |
 | a `docs/medias/RENDERED` line per file | always, with the seed's `SNAPSHOT_DATE` |
@@ -183,15 +183,27 @@ For the gif, use the two-step palette commands in the README under **O gif**,
 **one video at a time** — reusing another video's palette draws one club in
 another's colours without any error.
 
+**The mp4s and gifs are not in git.** They live in the GitHub Release
+`medias-<SNAPSHOT_DATE>`. Once the `RENDERED` lines carry the new date, publish
+them; that uploads, reads the upload back and writes each SHA-256 into `RENDERED`:
+
+```sh
+npm run medias -- publish
+npm run medias -- fetch velas-bahia    # the other way, e.g. before an upload
+```
+
+A `git pull` no longer refreshes a downloaded video, so `fetch --force` after one
+that moved the snapshot.
+
 `tests/manim-renders.test.ts` checks `RENDERED` in both directions, including a
-new `-youtube.md`:
+new `-youtube.md`, refuses an unpublished mp4 or gif, and refuses one tracked by git:
 
 ```sh
 node --import tsx --test tests/manim-renders.test.ts
 ```
 
-It catches forgetting, not a wrong date: it reads a person's claim about the
-bytes, never the bytes.
+It catches forgetting, not a wrong date: the date is a person's claim, and the
+hash says only which bytes were published.
 
 ## 6. Publish
 
@@ -230,9 +242,9 @@ player; `docs/post-reddit.md` has the plan per subreddit.
 - [ ] Frames opened and read: intro, a middle rodada, the close
 - [ ] Label contrast measured in the encoded frame: ≥ 4.5 text, ≥ 3 marks
 - [ ] `check-flashes.py` exits 0 for every cut being published
-- [ ] Gif from the committed mp4 with its own palette (none beside a vertical cut)
+- [ ] Gif from the delivered mp4 with its own palette (none beside a vertical cut)
 - [ ] `-youtube.md` measured against the limits
-- [ ] Every file listed in `RENDERED`; `tests/manim-renders.test.ts` green
+- [ ] Every file listed in `RENDERED`, then `npm run medias -- publish`; `tests/manim-renders.test.ts` green
 - [ ] Uploaded, public, oEmbed 200, then the `club-videos.ts` entry
 
 When reporting a render, say what you looked at and measured. "Rendered, exit 0"

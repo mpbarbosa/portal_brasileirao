@@ -173,7 +173,7 @@ docs/screenshots/local/
 /data/
 
 # Manim (scripts/manim/README.md): the virtualenv and manim's own output tree.
-# The DELIVERABLE render is committed at docs/medias/ — this ignores the working
+# The DELIVERABLE render goes to docs/medias/ — this ignores the working
 # copy manim writes AT THE REPO ROOT, which is the same bytes under a name that
 # changes with the quality flag.
 #
@@ -184,6 +184,13 @@ docs/screenshots/local/
 # nowhere in git while everyone believed they were committed.
 .venv-manim/
 /media/
+# The delivered mp4s and gifs: in a GitHub Release per snapshot, never in git
+# (`npm run medias`, medias-core.ts). Each redraw added ~500 MB to every clone.
+# The links in flamengo/ and palmeiras/ are tracked already; a NEW link to an mp4
+# or gif needs `git add -f`, and tests/manim-renders.test.ts allows links only.
+/docs/medias/**/*.mp4
+/docs/medias/**/*.gif
+/docs/medias/**/*.part
 # And the bytecode cache Python writes beside a scene the first time it is
 # imported — a build artefact of running the tool, like `media/`.
 __pycache__/

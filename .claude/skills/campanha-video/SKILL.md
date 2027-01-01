@@ -47,13 +47,17 @@ A video is not one file. Every scene render owes:
 | `docs/medias/<name>.mp4` | yes | 1920×1080 60fps, the deliverable |
 | `docs/medias/<name>-916.mp4` | only for Instagram Reels | 1080×1920 60fps, `VELAS_ASPECT=9:16`. **Not the tall version of the 4:5** — the Reels UI eats ~250px top, ~480px bottom and ~140px of right rail, so it has 8,81 safe units against the feed's 10,0. The chave and the credit live below the safe line on purpose; the post's caption has to repeat them |
 | `docs/medias/<name>-45.mp4` | only for Instagram | 1080×1350 60fps, `VELAS_ASPECT=4:5` on `velas.py` — a **second cut of the same scene**, not a second scene, and the 16:9 comes out byte-identical with the variable unset. Feed and not Reels: the feed overlays nothing on the media. See the README under **O corte 4:5** |
-| `docs/medias/<name>.gif` | yes, **except beside a `-45.mp4` or a `-916.mp4`** | 960×540 15fps, derived from the committed mp4 — plays by itself in a README, an issue, a chat or a Reddit feed that will not open a player |
+| `docs/medias/<name>.gif` | yes, **except beside a `-45.mp4` or a `-916.mp4`** | 960×540 15fps, derived from the delivered mp4 — plays by itself in a README, an issue, a chat or a Reddit feed that will not open a player |
 | `docs/medias/<name>-youtube.md` | before uploading | título, descrição and tags with their measured character counts; the copy existed only in a session transcript before this file did |
 | `docs/medias/RENDERED` line | yes, per artefact | `tests/manim-renders.test.ts` names each file in both directions |
 | a capa (`-miniatura*.png`) | only where the first seconds are empty | the two older videos have them; **the velas ones deliberately do not** — see the README |
 | `src/data/club-videos.ts` entry | once published | the club page is where a club's own video belongs |
 
-`ls docs/medias/` is the count, never a sentence in a document — the README has
+**The mp4s and gifs are not in git.** They live in the GitHub Release
+`medias-<SNAPSHOT_DATE>`; `npm run medias -- fetch` gets them and step 7 publishes
+them. Never `git add -f` one: a single redraw is ~500 MB in every clone for ever.
+
+`RENDERED` is the count, never a sentence in a document — the README has
 had a count go stale twice, once in the very paragraph warning that it would.
 
 ## The runbook
@@ -184,6 +188,14 @@ Add a line per artefact to `docs/medias/RENDERED` with the seed's
 `SNAPSHOT_DATE`, in the same commit. The test checks **both** directions, and the
 quiet one is a file present and unlisted — it is then exempt from the staleness
 check for ever and nothing says so.
+
+Then publish the mp4s and gifs, which uploads them, reads them back and writes
+each SHA-256 into `RENDERED`. Until it has run, the test is red on purpose: the
+bytes exist only on your disk.
+
+```bash
+npm run medias -- publish
+```
 
 **A new `-youtube.md` in `docs/medias/` reddens that test too.** It has caught two
 people, both surprised, because the file is copy rather than a render. It is
@@ -327,6 +339,7 @@ not a claim about the video.
 - [ ] gif beside it, from that mp4, with its own palette
 - [ ] `-youtube.md` with counts measured against the file
 - [ ] every new artefact listed in `docs/medias/RENDERED`
+- [ ] `npm run medias -- publish` ran, and no mp4 or gif is staged
 - [ ] `node --import tsx --test tests/manim-renders.test.ts` green, and `npm run test:unit`
 - [ ] published → oEmbed answers 200 → `club-videos.ts` entry, with the trailer
 - [ ] the loop closed — and step 9b is how you find out, in two commands,

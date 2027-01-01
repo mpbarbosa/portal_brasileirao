@@ -259,7 +259,29 @@ escolhe a capa de dentro do próprio vídeo — a `-miniatura.png` ao lado é 16
 é do YouTube. O vídeo é mudo, o que o Instagram trata como *áudio original* e
 alcança menos; isso é uma escolha de publicação, não uma propriedade da cena.
 
-## Os renders commitados
+## Os renders entregues
+
+**Os mp4 e os gifs não estão no git.** Cada redesenho troca uns cem de uma vez, e
+nenhum dos dois formatos comprime contra a versão anterior: eram ~500 MB a mais
+em todo clone, para sempre. Eles moram num GitHub Release por snapshot,
+`medias-<SNAPSHOT_DATE>`, e o `RENDERED` guarda o SHA-256 e o tamanho de cada um.
+As capas e os `-youtube.md` são pequenos e continuam commitados.
+
+```sh
+npm run medias -- fetch                  # baixa o que falta e confere (sem login)
+npm run medias -- fetch velas-bahia      # só os que contêm esse texto
+npm run medias -- publish                # depois de renderizar: sobe, confere, grava o sha256
+npm run medias -- check                  # disco e release contra o RENDERED
+```
+
+- **O `git pull` não atualiza mais os vídeos.** Um mp4 já baixado fica sendo o do
+  snapshot antigo até um `fetch --force`. Sem o `--force` o `fetch` recusa
+  sobrescrever, porque o arquivo diferente pode ser um render que ninguém
+  publicou e que não existe em nenhum outro lugar. O `upload-video` recusa subir
+  um mp4 que não seja o do `RENDERED`.
+- **Um release só cresce.** O nome do asset leva o começo do sha256, então
+  redesenhar dentro do mesmo snapshot cria outro asset e um commit antigo
+  continua achando os seus bytes. Não apague um release que um commit nomeia.
 
 **A regra é uma só: uma pasta por SUJEITO.** Um vídeo de um clube mora em
 `docs/medias/<clube>/`; um vídeo da divisão inteira mora em
@@ -281,8 +303,7 @@ clube que tem vídeo**, com o seu `velas-<clube>.mp4` de 21,1s, o gif, a capa e 
 de propósito não responde, e o parágrafo abaixo diz por quê. Os vídeos são
 1920×1080 60fps **menos os cortes verticais**: o `-45.mp4` do feed do Instagram
 é 1080×1350 e o `-916.mp4` dos Reels é 1080×1920 — leia o sufixo, ou pergunte ao
-`ffprobe`, em vez de supor pela pasta. Todos são versionados junto do resto do projeto como os slides em
-`docs/carrossel/` e as capturas em `docs/screenshots/`.
+`ffprobe`, em vez de supor pela pasta.
 
 **Conte o diretório antes de assumir uma convenção**, porque esta seção já errou
 a contagem duas vezes seguidas e as duas passaram batido: dizia *"os dois
@@ -479,8 +500,8 @@ Regerar é um commit deliberado, como o mp4: nada compara os bytes.
 
 Os artefatos de `docs/medias/` — um mp4 e um gif por cena renderizada, mais as
 capas e os `-youtube.md`; conte o diretório, não esta frase — são **velhos por
-construção**. São desenhados do seed e commitados (como o `og-default.png`, para
-que quem clona o repositório os tenha sem instalar o Manim), e descrevem uma
+construção**. São desenhados do seed e entregues (as capas no git, os vídeos no
+release, para que ninguém precise instalar o Manim), e descrevem uma
 temporada congelada para sempre. Um `sync-seed-data` move a temporada debaixo
 deles com **todos** os gates do repositório continuando verdes: o guard do
 `docs/screenshots` não olha para este diretório, o CI nunca abre um mp4, e os
@@ -555,6 +576,9 @@ cp media/videos/velas/1080p60/Velas.mp4 docs/medias/palmeiras/velas-palmeiras.mp
 
 npx tsx scripts/manim/thumbnail.ts
 npx tsx scripts/manim/thumbnail-pontos.ts
+
+# 4. Com a data nova já no RENDERED (abaixo): sobe os mp4 e gifs e grava o sha256.
+npm run medias -- publish
 ```
 
 **Antes de tudo isso, pergunte se há o que regerar:** `./scripts/sync-schedule.sh
@@ -563,8 +587,8 @@ volta com bytes diferentes só pelo encoder — churn, exatamente o re-shoot
 desnecessário que o `Screenshots-unaffected:` existe para evitar. O que obriga a
 regerar é `tests/manim-renders.test.ts` ficar vermelho, e ele só fica num sync.
 
-Depois **edite `docs/medias/RENDERED`** com o novo `SNAPSHOT_DATE`, no mesmo
-commit. E confira os nomes: a capa da história de cada vídeo é nomeada pelos
+Antes do passo 4, **edite `docs/medias/RENDERED`** com o novo `SNAPSHOT_DATE`, no
+mesmo commit das capas. O `publish` recusa uma data que não seja a do seed. E confira os nomes: a capa da história de cada vídeo é nomeada pelos
 números que imprime, então `-miniatura-11-ao-1.png` e `-miniatura-38-pontos.png`
 viram outros arquivos quando a temporada anda — o antigo tem que sair do
 `git`, e o `RENDERED` tem que nomear o novo, senão o segundo teste acusa.

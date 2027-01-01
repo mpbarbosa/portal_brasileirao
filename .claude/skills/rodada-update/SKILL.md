@@ -273,6 +273,9 @@ Use the **`campanha-video` skill** — it owns the render order, the prerequisit
   that redraws, never before.** The test reads the claim, not the bytes: it
   catches the forgetting, which is the failure that happens, and cannot catch a
   date written over artefacts nobody redrew.
+- **Run `npm run medias -- publish` before committing.** The mp4s and gifs go to
+  the GitHub Release of the snapshot, never into git; it writes their SHA-256 into
+  `RENDERED`, and the test stays red until it has.
 - **Count the `velas*.json` files, not a sentence** — which clubs have a velas
   render moves.
 

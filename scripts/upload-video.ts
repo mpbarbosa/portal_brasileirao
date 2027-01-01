@@ -25,9 +25,11 @@
  * entry there carries a hand-written comment saying why that video belongs to
  * that club, and a generated one would be filler standing where a reason goes.
  */
-import { readFile, stat } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { readFile, realpath, stat } from "node:fs/promises";
 import { globSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+import { basename, dirname, join, relative } from "node:path";
+import { parseRendered } from "@/medias-core";
 import {
   clubVideoEntry,
   copyProblems,
@@ -67,6 +69,28 @@ const exists = async (path: string): Promise<boolean> => {
 };
 
 /**
+ * Refuses an mp4 that is not the one `RENDERED` names.
+ *
+ * The copy is committed and the video is not, so a `git pull` moves one and
+ * leaves the other: last snapshot's video would go up, in public, under this
+ * snapshot's words. `realpath` because the two-club video is a link inside each
+ * club's folder and the record lists it once, where the bytes are.
+ */
+const refuseStaleVideo = async (mp4: string): Promise<void> => {
+  const medias = await realpath("docs/medias");
+  const file = relative(medias, await realpath(mp4));
+  const row = parseRendered(await readFile(join(medias, "RENDERED"), "utf8")).find((entry) => entry.file === file);
+  if (row?.sha256 === undefined) die(`${file} não tem sha256 no RENDERED — rode \`npm run medias -- publish\` antes`);
+  const sha256 = createHash("sha256").update(await readFile(mp4)).digest("hex");
+  if (sha256 !== row!.sha256) {
+    die(
+      `${mp4} não é o vídeo que o RENDERED nomeia.\n` +
+        `  De um snapshot anterior: \`npm run medias -- fetch ${file} --force\`. Render novo: \`npm run medias -- publish\`.`,
+    );
+  }
+};
+
+/**
  * The three artefacts of one render, found from its base name.
  *
  * **An ambiguous base is refused, not resolved by taking the first.** The
@@ -90,7 +114,13 @@ const locate = async (base: string, dir: string | null) => {
   const folder = dirname(copy);
   const mp4 = join(folder, `${base}.mp4`);
   const thumbnail = join(folder, `${base}-miniatura.png`);
-  if (!(await exists(mp4))) die(`o \`-youtube.md\` está em ${folder} mas não há ${basename(mp4)} ao lado`);
+  if (!(await exists(mp4))) {
+    die(
+      `o \`-youtube.md\` está em ${folder} mas não há ${basename(mp4)} ao lado.\n` +
+        `  Os mp4 não estão no git: \`npm run medias -- fetch ${base}.mp4\``,
+    );
+  }
+  await refuseStaleVideo(mp4);
   return { copy, mp4, thumbnail, folder };
 };
 
