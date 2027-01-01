@@ -1,19 +1,22 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 
+import { isReleaseMedia, parseRendered } from "@/medias-core";
 import { SNAPSHOT_DATE } from "@/src/data/matches";
 
 /**
  * The manim artefacts in `docs/medias/` are STALE BY CONSTRUCTION and nothing
  * else here can see it.
  *
- * Two videos and four capas are drawn from the seed and committed, the way
- * `og-default.png` is, so that somebody cloning the repository has them without
- * installing Manim. They describe one snapshot of one season for ever after —
+ * The videos, gifs and capas are drawn from the seed. The capas are committed,
+ * the way `og-default.png` is; the mp4s and gifs live in a GitHub Release per
+ * snapshot, and somebody without Manim gets them with `npm run medias -- fetch`
+ * (`medias-core.ts` says why). They describe one snapshot of one season for ever after —
  * and a `sync-seed-data` moves the season underneath them with every gate in
  * this repository staying green. The `docs/screenshots` guard does not look at
  * this directory; CI never opens an mp4; the bytes are compared by nothing.
@@ -29,23 +32,18 @@ import { SNAPSHOT_DATE } from "@/src/data/matches";
  * green run here: nothing stops somebody writing a new date over artefacts they
  * never redrew. It catches forgetting, which is the failure that actually
  * happens; it cannot catch lying, and no check on this side of the render can.
+ *
+ * **The bytes of an mp4 or gif ARE checked where they are present**, against the
+ * hash `publish` recorded. A fresh checkout and CI have none of them, and there
+ * an absent one passes only because its hash is written down, which `publish`
+ * does only after reading the upload back.
  */
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MEDIAS = path.resolve(HERE, "../docs/medias");
 const SCENES = path.resolve(HERE, "../scripts/manim");
 const RENDERED = path.join(MEDIAS, "RENDERED");
 
-/** `# comments` and blank lines out, `<file>  <date>` in. */
-const readRendered = (): Map<string, string> => {
-  const rows = new Map<string, string>();
-  for (const raw of readFileSync(RENDERED, "utf8").split("\n")) {
-    const line = raw.trim();
-    if (!line || line.startsWith("#")) continue;
-    const [file, ...rest] = line.split(/\s+/);
-    rows.set(file, rest.join(" "));
-  }
-  return rows;
-};
+const rendered = () => parseRendered(readFileSync(RENDERED, "utf8"));
 
 /**
  * Every artefact under the directory, as a path relative to it — so a video in
@@ -109,7 +107,7 @@ const artefacts = (): string[] => {
 };
 
 test("every committed render was drawn from the season the seed now describes", () => {
-  for (const [file, snapshot] of readRendered()) {
+  for (const { file, snapshot } of rendered()) {
     assert.equal(
       snapshot,
       SNAPSHOT_DATE,
@@ -121,19 +119,59 @@ test("every committed render was drawn from the season the seed now describes", 
 });
 
 test("the record and the directory name the same artefacts", () => {
-  const rows = readRendered();
+  const rows = new Map(rendered().map((row) => [row.file, row]));
   const files = artefacts();
 
   // Both directions, because they fail differently and only one of them is
   // loud. A listed file that is gone breaks a command somebody runs; an
   // artefact that is PRESENT and unlisted is the quiet one — it is simply
   // exempt from the staleness check above, for ever, and nothing says so.
+  // An mp4 or gif may be absent: the next test holds those.
   for (const file of rows.keys()) {
+    if (isReleaseMedia(file)) continue;
     assert.ok(files.includes(file), `docs/medias/RENDERED names ${file}, which is not there`);
   }
   for (const file of files) {
     assert.ok(rows.has(file), `docs/medias/${file} is not in RENDERED, so nothing checks whether it is stale`);
   }
+});
+
+test("every mp4 and gif is published, and a local copy is the published one", () => {
+  const files = new Set(artefacts());
+  const rows = rendered().filter((row) => isReleaseMedia(row.file));
+  assert.ok(rows.length > 0, "RENDERED names no mp4 or gif at all");
+  for (const { file, sha256, bytes } of rows) {
+    assert.ok(
+      sha256 !== undefined,
+      `docs/medias/${file} has no sha256 in RENDERED, so its bytes are in no release — npm run medias -- publish`,
+    );
+    if (!files.has(file)) continue;
+    const local = readFileSync(path.join(MEDIAS, file));
+    assert.ok(
+      local.length === bytes && createHash("sha256").update(local).digest("hex") === sha256,
+      `docs/medias/${file} is not the file RENDERED names.\n` +
+        `    A new render: npm run medias -- publish\n` +
+        `    Left over from an older snapshot: npm run medias -- fetch --force`,
+    );
+  }
+});
+
+/**
+ * The gate that keeps them out. `.gitignore` is the convenience and this is the
+ * rule: `git add -f` walks past the first, and one redraw committed by mistake
+ * is half a gigabyte in every clone for ever. Aliases are links, 35 bytes each,
+ * and stay tracked.
+ */
+test("git tracks no mp4 or gif under docs/medias", () => {
+  const tracked = execFileSync("git", ["ls-files", "-s", "--", MEDIAS], {
+    cwd: path.resolve(HERE, ".."),
+    encoding: "utf8",
+  })
+    .split("\n")
+    .filter((line) => line && !line.startsWith("120000 "))
+    .map((line) => line.split("\t")[1]!)
+    .filter(isReleaseMedia);
+  assert.deepEqual(tracked, [], "publish them instead (npm run medias -- publish) and git rm --cached");
 });
 
 test("the exported payloads the scenes read were taken from the same seed", () => {

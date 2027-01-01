@@ -16,10 +16,16 @@ numa workstation e **nunca em produção**, como `sync-goals`.
 
 ```sh
 npm run upload-video -- authorize               # uma vez, por projeto do Google
+npm run medias -- fetch velas-vitoria           # os mp4 não estão no git
 npm run upload-video -- velas-vitoria --dry-run # lê, mede e não envia nada
 npm run upload-video -- velas-vitoria
 npm run upload-video -- register <videoId>      # depois que ficar público
 ```
+
+**O mp4 tem de ser o que o `RENDERED` nomeia**, e o `upload-video` recusa outro. O
+texto está no git e o vídeo num GitHub Release, então um `git pull` move um e
+deixa o outro: sem a recusa, o vídeo do snapshot passado subiria em público com o
+texto deste. Veja **Os renders entregues** em `scripts/manim/README.md`.
 
 **O projeto no Google Cloud é OUTRO, e não o que serve o login.** A tela de
 permissão OAuth é por projeto — uma lista de escopos, um estado de publicação —
