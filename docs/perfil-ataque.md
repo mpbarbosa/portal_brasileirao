@@ -111,6 +111,59 @@ paragraph.
 
 ---
 
+## Rodada 38 — the season closes with Coritiba out of the top of conversão, Bragantino ahead of Vasco in volume, and Cruzeiro in the top four on both axes
+
+Written 2027-01-01 against `CLUB_SCOUTS_THROUGH_ROUND = 38`, which is the last
+rodada of 2026. This log has no entry between rodada twenty-nine and this one, so
+every movement below is **nine rodadas wide** where the earlier entries read one
+or a few. A change that looks abrupt here may have been gradual, and nothing in
+this file can say which.
+
+- **The Coritiba reading fails, on the test as it was written.** Volume is still
+  the lowest in the division, and conversion went from second to the middle of
+  the table, with the largest fall in rate of any club. Rodada twenty-nine saw it
+  edge down and asked the next entry to say whether that was a step or a wobble:
+  it was a step. What is left is a side that shoots least and converts like an
+  average one, which is no longer the club worth looking at first.
+- **Palmeiras settles nothing its own entry asked.** It did not return to the top
+  pair in conversion, so the two falling windows are not shown to be noise; its
+  rate also ended slightly above where that entry left it, so they are not a
+  trend either. It climbed back among the top four because others fell further.
+- **The Vasco/Bragantino split is over, by the volume half of its test.** Vasco
+  fell behind Bragantino, who finish with more finalizações than anybody, and
+  Flamengo passed Vasco too. They did not become the same shape: Vasco left the
+  bottom five in conversion, and Bragantino ends alone on that floor by a clear
+  margin. Shooting most and converting worst is now one club's description.
+- **Cruzeiro is the clearest improvement on the board.** It finishes in the top
+  four on both axes, having been in neither, and its rate rose on both.
+  Corinthians also climbed several places on each, from much further down.
+- **Flamengo is the only club in the top three of both axes.** It was already
+  first in conversion; what changed is volume, where it passed Fluminense and
+  Vasco. The champion shoots nearly as much as Bragantino and
+  scores from a far larger share of it.
+- **Fluminense gave back what rodada twenty-nine credited it with.** That entry
+  called it the only club climbing on both axes; it ends lower on both, out of
+  the top three in volume and out of the top five in conversion.
+- **Botafogo shoots more than it did and scores less of it.** Its conversion fall
+  is second only to Coritiba's, from the upper half to the bottom five, while its
+  volume rate went up.
+- **Vitória's climb in conversion outlasted the window that entry doubted.** It
+  rose again, into the upper half, while staying near the bottom in volume. The
+  mirror with Palmeiras did not last; Vitória's half of it did.
+
+**A note on the sample rather than a reading of it.** All twenty clubs' counters
+cover fewer matches than they played, Mirassol by the most. The source did not
+record those matches and the rates divide by what is covered, so each club is
+described correctly on a sample whose size differs from its neighbours'. The
+single-place movements above deserve that much doubt; the Coritiba, Botafogo and
+Cruzeiro ones are too wide for it.
+
+**What would falsify these readings is a question for another season.** The
+counters restart with the next Brasileirão and four of these clubs will not be in
+it, so nothing here carries over as a live claim. The one worth re-testing from
+scratch is Bragantino's: a side that again leads the division in volume and again
+sits last in conversion would make it a way of playing rather than a year.
+
 ## Rodada 29 — Palmeiras steps back a second window running, Coritiba takes a fifth vote without improving, and Vitória is this round's inverse
 
 Written 2026-10-12 against `CLUB_SCOUTS_THROUGH_ROUND = 29`. Nineteen days after

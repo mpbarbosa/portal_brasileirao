@@ -1,5 +1,9 @@
 import { expect, test, type Page } from "@/tests/e2e/clock";
-import type { ProjectionPayload } from "@/projection-core";
+import { toProjectionPayload, type ProjectionPayload } from "@/projection-core";
+import { projectSeason, remainingFixtures } from "@/season-sim-core";
+import { CLUBS } from "@/src/data/clubs";
+import { SEED_MATCHES } from "@/src/data/matches";
+import type { Match } from "@/src/types";
 
 /**
  * **Projeção** beneath the Classificação.
@@ -13,6 +17,22 @@ import type { ProjectionPayload } from "@/projection-core";
 
 const readProjection = (page: Page): Promise<ProjectionPayload> =>
   page.evaluate(async () => (await (await fetch("/api/projection")).json()).data);
+
+/**
+ * A projection with something left to project, whatever the snapshot holds.
+ *
+ * The page draws nothing once every fixture is played — absent, not empty — so
+ * the last five rounds are returned to unplayed here and run through the
+ * server's own two functions.
+ */
+const openSeason = (): ProjectionPayload => {
+  const from = Math.max(...SEED_MATCHES.map((match) => match.round)) - 4;
+  const matches: Match[] = SEED_MATCHES.map((match) =>
+    match.round < from ? match : { ...match, status: "SCHEDULED", homeGoals: null, awayGoals: null },
+  );
+  const remaining = remainingFixtures(CLUBS, matches).length;
+  return toProjectionPayload(projectSeason(CLUBS, matches), matches.length - remaining);
+};
 
 const percent = (label: string): number => {
   const trimmed = label.trim();
@@ -28,7 +48,8 @@ test.describe("Projeção", () => {
     const second = await readProjection(page);
 
     expect(second).toEqual(first);
-    expect(first.remaining).toBeGreaterThan(0);
+    // Against the snapshot rather than above zero: a finished season has none.
+    expect(first.remaining).toBe(remainingFixtures(CLUBS, SEED_MATCHES).length);
     expect(first.played).toBeGreaterThan(0);
 
     const sum = (field: "title" | "g4" | "z4") => first.clubs.reduce((total, club) => total + club[field], 0);
@@ -38,6 +59,8 @@ test.describe("Projeção", () => {
   });
 
   test("each board names the clubs the payload does, most likely first", async ({ page }) => {
+    const projection = openSeason();
+    await page.route("**/api/projection", (route) => route.fulfill({ json: { data: projection } }));
     await page.goto("/");
     const section = page.locator("[data-projection]");
     await expect(section).toBeVisible();
