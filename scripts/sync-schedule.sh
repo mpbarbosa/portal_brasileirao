@@ -157,8 +157,12 @@ case "$mode" in
     # the seed's match counts, so a seed that lags inflates every rate — measured
     # at 4.3-4.5% per club. It refuses rather than guessing, so getting this
     # wrong is loud; running them in order is how it stays quiet.
-    echo "==> npx tsx scripts/sync-seed-data.ts"
-    npx tsx scripts/sync-seed-data.ts || die "sync-seed-data failed — nothing else run"
+    #
+    # The seed sync is told the season too, never left to its default. Upstream
+    # moves its current season at the turn of the year, and from then on the
+    # default is twenty clubs of the next division with no fixture and no squad.
+    echo "==> npx tsx scripts/sync-seed-data.ts --season $SEASON"
+    npx tsx scripts/sync-seed-data.ts --season "$SEASON" || die "sync-seed-data failed — nothing else run"
     echo "==> npm run sync-rank-history"
     npm run --silent sync-rank-history || die "sync-rank-history failed"
     echo "==> npx tsx scripts/sync-cartola-scouts.ts"

@@ -204,6 +204,18 @@ check "exit 0" "$?" "0"
 check "call 1 is sync-seed-data"      "$(sed -n 1p "$LOG" | grep -c sync-seed-data)"      "1"
 check "call 2 is sync-rank-history"   "$(sed -n 2p "$LOG" | grep -c sync-rank-history)"   "1"
 check "call 3 is sync-cartola-scouts" "$(sed -n 3p "$LOG" | grep -c sync-cartola-scouts)" "1"
+# Both syncs that take a season must be told the SAME one. Left to its default the
+# seed sync asks for whichever season upstream calls current, which on 2027-01-01
+# was an empty 2027 while caRtola was still being probed under 2026.
+# SEASON is set to a year no default can equal, so this cannot pass by luck.
+: > "$LOG"
+SEASON=2031 CARTOLA_HAS=$((HAVE + 1)) $SCRIPT --run >/dev/null 2>&1
+check "the seed sync is given the season"   "$(grep -cE 'sync-seed-data\.ts --season 2031$' "$LOG")"      "1"
+check "the scouts sync is given the season" "$(grep -cE 'sync-cartola-scouts\.ts --season 2031$' "$LOG")" "1"
+: > "$LOG"
+env -u SEASON CARTOLA_HAS=$((HAVE + 1)) $SCRIPT --run >/dev/null 2>&1
+check "with SEASON unset, both get one and the same year" \
+  "$(grep -oE -- '--season [0-9]{4}$' "$LOG" | sort | uniq -c | awk '{print $1}')" "2"
 
 echo "5. a failing seed sync stops the chain — the ORDER is the safety property"
 : > "$LOG"
