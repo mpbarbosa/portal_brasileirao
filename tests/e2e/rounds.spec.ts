@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@/tests/e2e/clock";
+import { readMatches, serveMatches, unplayRound } from "@/tests/e2e/matches-payload";
 
 /**
  * The heading naming what this page is about.
@@ -115,6 +116,13 @@ test.describe("Jogos", () => {
   });
 
   test("a late round shows unplayed fixtures without scores", async ({ page }) => {
+    // Produced: a finished season's last round is as played as its first.
+    const body = await readMatches(page);
+    unplayRound(body, 38);
+    await serveMatches(page, body);
+    await page.goto("/");
+    await goToRounds(page);
+
     await page.getByRole("combobox", { name: "Rodada" }).selectOption("38");
 
     await expect(page.locator("main ul > li").first()).toContainText("A realizar");

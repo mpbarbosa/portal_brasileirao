@@ -36,7 +36,6 @@ const E2E_NOW = new Date(`${SNAPSHOT_DATE}T12:00:00.000Z`);
  * so one of the two literals was already load-bearing and the other was not,
  * and nothing said which.
  */
-const settled = (match: Match) => match.status === "FINISHED" && match.homeGoals !== null;
 
 /**
  * Kickoff already past at `E2E_NOW`, which is the regression's shape. Its
@@ -49,13 +48,15 @@ const STUCK = [...SEED_MATCHES]
 
 /**
  * The half that stops every match page polling for ever, so this one must be
- * genuinely far off: the **latest kickoff in the season that has not been
- * played**, which is as far from `isAwaitingResult`'s one-day window as the
- * fixture list goes.
+ * genuinely far off: ten days, well outside `isAwaitingResult`'s one-day window.
+ *
+ * **Its kickoff is imposed by `serve`, like its status, rather than found.** It
+ * was "the latest kickoff not yet played", which a finished season has none of:
+ * the rodada-38 snapshot made that `undefined.id` at import, and one spec that
+ * cannot load stops the whole suite from running, not just itself.
  */
-const DISTANT = [...SEED_MATCHES]
-  .filter((match) => !settled(match))
-  .sort((a, b) => Date.parse(b.kickoff) - Date.parse(a.kickoff))[0]!.id;
+const DISTANT = SEED_MATCHES.find((match) => match.id !== STUCK)!.id;
+const DISTANT_KICKOFF = new Date(E2E_NOW.getTime() + 10 * 86_400_000).toISOString();
 
 interface Payload {
   rounds: number[];
@@ -72,7 +73,12 @@ interface Payload {
  * under the suite's seven workers, and passed in isolation. The real payload is
  * read exactly once, here, before any interception is installed.
  */
-const serve = async (page: Page, id: string, after: Partial<Match>) => {
+const serve = async (
+  page: Page,
+  id: string,
+  after: Partial<Match>,
+  always: Partial<Match> = {},
+) => {
   const base = await (await page.request.get("/api/matches")).json();
   const shape = (over: Partial<Match>): string =>
     JSON.stringify({
@@ -80,7 +86,7 @@ const serve = async (page: Page, id: string, after: Partial<Match>) => {
       data: {
         ...base.data,
         matches: (base.data as Payload).matches.map((m) =>
-          m.id === id ? { ...m, ...over } : m,
+          m.id === id ? { ...m, ...always, ...over } : m,
         ),
       },
     });
@@ -141,7 +147,12 @@ test.describe("A Partida se atualiza sozinha", () => {
    */
   test("a fixture days away is not polled", async ({ page }) => {
     await page.clock.install({ time: E2E_NOW });
-    const api = await serve(page, DISTANT, { status: "FINISHED" });
+    const api = await serve(
+      page,
+      DISTANT,
+      { status: "FINISHED" },
+      { kickoff: DISTANT_KICKOFF },
+    );
 
     await page.goto(`/partida/${DISTANT}`);
     await expect(chip(page)).toHaveText("A realizar");

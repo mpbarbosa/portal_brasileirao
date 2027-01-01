@@ -1,5 +1,6 @@
 import { ZONES } from "@/standings-core";
 import { expect, test, type Page } from "@/tests/e2e/clock";
+import { readMatches, serveMatches, unplayRound } from "@/tests/e2e/matches-payload";
 
 /**
  * The suite runs against the frozen snapshot (DISABLE_FOOTBALL_DATA=true), so
@@ -128,6 +129,14 @@ test.describe("Classificação", () => {
   });
 
   test("the season's numbers sit under the table, and are consistent with each other", async ({ page }) => {
+    // One round still to play, produced: on a finished season "matches finished"
+    // and "matches scheduled" are one number, and the last check says nothing.
+    const body = await readMatches(page);
+    unplayRound(body, 38);
+    const finished = body.data.matches.filter((match) => match.status === "FINISHED").length;
+    await serveMatches(page, body);
+    await page.reload();
+
     const panel = page.locator("[data-league-stats]");
     await expect(panel).toBeVisible();
 
@@ -157,8 +166,9 @@ test.describe("Classificação", () => {
     expect(perMatch).toBeCloseTo(goals / played, 1);
     expect(ofPlayed).toBe(played);
     expect(homeWins).toBeLessThanOrEqual(played);
-    // The average is over matches *finished*, never the 380 a season schedules.
-    expect(played).toBeLessThan(380);
+    // The average is over matches *finished*, never every one the season schedules.
+    expect(finished).toBeLessThan(body.data.matches.length);
+    expect(played).toBe(finished);
   });
 
   test("the leaderboards rank three clubs each and open their pages", async ({ page }) => {

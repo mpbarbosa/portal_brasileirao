@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@/tests/e2e/clock";
+import { liveFixtures, type MatchesPayload } from "@/tests/e2e/matches-payload";
 
 /**
  * What a reader sees when a crest does not load.
@@ -72,7 +73,7 @@ const withoutCrests = async (
 
     // The Ao vivo live card is the one crest slot the snapshot cannot reach:
     // `src/data/matches.ts` holds no LIVE fixture and the suite boots with
-    // `DISABLE_FOOTBALL_DATA=true`. One SCHEDULED fixture is flipped in the
+    // `DISABLE_FOOTBALL_DATA=true`. One fixture is put in progress in the
     // payload already being prepared, which is `meu-time.spec.ts`'s answer —
     // the real response with one record changed, so everything the page derives
     // from it stays coherent.
@@ -83,9 +84,7 @@ const withoutCrests = async (
     }
 
     if (goLive && path === "/api/matches") {
-      const matches = (body as unknown as { data: { matches: { status: string }[] } }).data.matches;
-      const target = matches.find((m) => m.status === "SCHEDULED");
-      if (target) Object.assign(target, { status: "LIVE", homeGoals: 1, awayGoals: 0 });
+      liveFixtures(body as unknown as MatchesPayload);
     }
 
     await page.route(`**${path}*`, (r) =>

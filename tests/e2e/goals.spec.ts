@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@/tests/e2e/clock";
-import { finishedFixture, readMatches, serveMatches, type MatchesPayload } from "@/tests/e2e/matches-payload";
+import { finishedFixture, readMatches, serveMatches, upcomingFixture, type MatchesPayload } from "@/tests/e2e/matches-payload";
 import { goalsReconcile } from "@/goals-core";
 import { GOALS } from "@/src/data/goals";
 import { SEED_MATCHES } from "@/src/data/matches";
@@ -221,21 +221,13 @@ test("an own goal is marked and counts for the other club", async ({ page }) => 
  * cannot quietly delete this test's subject.
  */
 test("a fixture with goals but no score renders no scorers", async ({ page }) => {
-  const response = await page.request.get("/api/matches");
-  const body = await response.json();
-
-  const scheduled = body.data.matches.find(
-    (match: Record<string, unknown>) => match.homeGoals === null && match.awayGoals === null,
-  );
-  expect(scheduled, "the snapshot should contain an unplayed fixture").toBeTruthy();
-
+  const body = await readMatches(page);
+  const scheduled = upcomingFixture(body);
   scheduled.goals = [
     { clubCode: scheduled.homeCode, scorer: "Fulano" },
     { clubCode: scheduled.awayCode, scorer: "Sicrano", kind: "own" },
   ];
-  await page.route("**/api/matches*", (route) =>
-    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) }),
-  );
+  await serveMatches(page, body);
 
   await page.goto(`/partida/${scheduled.id}`);
   await expect(page.locator("main article")).toBeVisible();
