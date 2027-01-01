@@ -65,12 +65,47 @@ export const finishedFixture = (body: MatchesPayload): Record<string, any> => {
  * cannot render scorers under an unplayed scoreline, and a spec that wants a
  * venue or a broadcast line says so by setting one.
  */
-export const upcomingFixture = (body: MatchesPayload): Record<string, any> => {
-  const target = [...body.data.matches].sort(
-    (a, b) => Date.parse(b.kickoff) - Date.parse(a.kickoff),
-  )[0];
+export const upcomingFixture = (body: MatchesPayload, clubCode?: string): Record<string, any> => {
+  const [target] = latestFixtures(body, 1, clubCode);
   if (!target) throw new Error("the /api/matches payload holds no fixture at all");
+  unplay(target);
+  return target;
+};
 
+/**
+ * Put the latest `count` fixtures in progress, at 1x0, half an hour in.
+ *
+ * Produced for `upcomingFixture`'s reason: the specs that want a live card used
+ * to flip whatever the snapshot still listed as SCHEDULED, and the rodada-38
+ * snapshot lists nothing.
+ */
+export const liveFixtures = (body: MatchesPayload, count = 1): Record<string, any>[] => {
+  const targets = latestFixtures(body, count);
+  if (targets.length < count) throw new Error(`the /api/matches payload holds no ${count} fixtures`);
+  for (const target of targets) {
+    unplay(target);
+    target.status = "LIVE";
+    target.homeGoals = 1;
+    target.awayGoals = 0;
+    target.kickoff = new Date(E2E_NOW.getTime() - 30 * 60_000).toISOString();
+  }
+  return targets;
+};
+
+/** Return a whole round to unplayed, kicking off together after `E2E_NOW`. */
+export const unplayRound = (body: MatchesPayload, round: number): void => {
+  const targets = body.data.matches.filter((match) => match.round === round);
+  if (targets.length === 0) throw new Error(`the /api/matches payload holds no round ${round}`);
+  targets.forEach(unplay);
+};
+
+const latestFixtures = (body: MatchesPayload, count: number, clubCode?: string) =>
+  body.data.matches
+    .filter((m) => !clubCode || m.homeCode === clubCode || m.awayCode === clubCode)
+    .sort((a, b) => Date.parse(b.kickoff) - Date.parse(a.kickoff))
+    .slice(0, count);
+
+const unplay = (target: Record<string, any>): void => {
   target.status = "SCHEDULED";
   target.homeGoals = null;
   target.awayGoals = null;
@@ -86,5 +121,4 @@ export const upcomingFixture = (body: MatchesPayload): Record<string, any> => {
   ]) {
     delete target[key];
   }
-  return target;
 };

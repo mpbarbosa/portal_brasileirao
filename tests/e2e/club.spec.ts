@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@/tests/e2e/clock";
+import { readMatches, serveMatches, upcomingFixture } from "@/tests/e2e/matches-payload";
 
 /**
  * The heading naming what this page is about.
@@ -221,10 +222,17 @@ test.describe("Clube", () => {
   });
 
   test("the next fixture links to its match page", async ({ page }) => {
-    await openClubAt(page, 1);
+    const name = await openClubAt(page, 1);
+
+    // Produced: once the season ends no club has a next fixture to link to.
+    const body = await readMatches(page);
+    const club = body.data.clubs.find((entry) => entry.shortName === name);
+    const target = upcomingFixture(body, club!.code);
+    await serveMatches(page, body);
+    await page.reload();
 
     const next = page.locator("main ul > li a").first();
-    await expect(next).toHaveAttribute("href", /^\/partida\/\d+$/);
+    await expect(next).toHaveAttribute("href", `/partida/${target.id}`);
   });
 
   test("a played fixture links to its match page", async ({ page }) => {

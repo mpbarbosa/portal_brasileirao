@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@/tests/e2e/clock";
+import { liveFixtures, readMatches, serveMatches } from "@/tests/e2e/matches-payload";
 import { STADIUMS } from "@/src/data/stadiums";
 import { VENUES } from "@/src/data/venues";
 import { stadiumSlug } from "@/venue-core";
@@ -29,18 +30,9 @@ import { stadiumSlug } from "@/venue-core";
  * suite's workers — `meu-time.spec.ts` records the case.
  */
 const withLiveMatches = async (page: Page, count = 2) => {
-  const body = await (await page.request.get("/api/matches")).json();
-
-  const scheduled = body.data.matches.filter(
-    (match: { status: string }) => match.status === "SCHEDULED",
-  );
-  for (const match of scheduled.slice(0, count)) {
-    match.status = "LIVE";
-    match.homeGoals = 1;
-    match.awayGoals = 0;
-  }
-
-  await page.route("**/api/matches*", (route) => route.fulfill({ json: body }));
+  const body = await readMatches(page);
+  liveFixtures(body, count);
+  await serveMatches(page, body);
 };
 
 /** A curated venue whose ground has a coordinate, read from the committed files. */
@@ -192,16 +184,10 @@ test.describe("Ao vivo", () => {
     expect(MAPPED_VENUE, "src/data/venues.ts names no ground with a coordinate").toBeTruthy();
     await stubWeather(page);
 
-    const body = await (await page.request.get("/api/matches")).json();
-    const scheduled = body.data.matches.filter(
-      (match: { status: string }) => match.status === "SCHEDULED",
-    );
-    const target = scheduled[0];
-    target.status = "LIVE";
-    target.homeGoals = 1;
-    target.awayGoals = 0;
+    const body = await readMatches(page);
+    const [target] = liveFixtures(body);
     target.venue = MAPPED_VENUE;
-    await page.route("**/api/matches*", (route) => route.fulfill({ json: body }));
+    await serveMatches(page, body);
 
     await page.goto("/ao-vivo");
 
@@ -212,19 +198,13 @@ test.describe("Ao vivo", () => {
   test("a live card with no curated ground shows no weather", async ({ page }) => {
     await stubWeather(page);
 
-    const body = await (await page.request.get("/api/matches")).json();
-    const scheduled = body.data.matches.filter(
-      (match: { status: string }) => match.status === "SCHEDULED",
-    );
-    const target = scheduled[0];
-    target.status = "LIVE";
-    target.homeGoals = 1;
-    target.awayGoals = 0;
+    const body = await readMatches(page);
+    const [target] = liveFixtures(body);
     // No curated venue for most fixtures, by construction (see `venue-core.ts`)
     // — set explicitly instead of assuming, so this does not depend on which
-    // scheduled fixture happens to be first in the snapshot.
+    // fixture the helper rewrites.
     delete target.venue;
-    await page.route("**/api/matches*", (route) => route.fulfill({ json: body }));
+    await serveMatches(page, body);
 
     await page.goto("/ao-vivo");
 

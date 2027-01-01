@@ -14,6 +14,7 @@
  * the snapshot cannot disagree with live data about identity or naming.
  *
  * Usage:  npx tsx scripts/sync-seed-data.ts
+ *         npx tsx scripts/sync-seed-data.ts --season 2026   # a season upstream has rolled past
  *         (reads FOOTBALL_DATA_TOKEN from the environment, else from .env)
  *
  * Costs 3 requests against the 10/minute free-tier budget.
@@ -35,6 +36,7 @@ import {
   type TeamsResponse,
 } from "@/football-data-core";
 import { sortSquads, totalPlayers } from "@/squad-core";
+import { CLUBS as PREVIOUS_CLUBS } from "@/src/data/clubs";
 import type { Club, Match, Scorer, Squad } from "@/src/types";
 
 const ROOT = process.cwd();
@@ -54,6 +56,33 @@ const readToken = (): string => {
 };
 
 const TOKEN = readToken();
+
+/**
+ * Which season to ask for, or null for whichever one upstream calls current.
+ *
+ * Measured 2027-01-01: the provider's default had already moved to 2027 —
+ * twenty clubs of the next division, no fixture, no squad — while the season
+ * this snapshot froze was still served whole behind `?season=2026`.
+ */
+const seasonArgument = (): string | null => {
+  const index = process.argv.indexOf("--season");
+  if (index === -1) return null;
+  const value = process.argv[index + 1];
+  if (!/^\d{4}$/.test(value ?? "")) {
+    console.error("Error: --season takes a four-digit year.");
+    process.exit(1);
+  }
+  return value;
+};
+
+const SEASON = seasonArgument();
+
+const forSeason = (url: string): string => {
+  if (!SEASON) return url;
+  const target = new URL(url);
+  target.searchParams.set("season", SEASON);
+  return target.toString();
+};
 
 const get = async <T>(url: string): Promise<T> => {
   const response = await fetch(url, { headers: { "X-Auth-Token": TOKEN } });
@@ -84,14 +113,21 @@ const stateFrom = (address: string | null | undefined): string | null =>
 
 const ts = (value: string) => JSON.stringify(value);
 
-const teamsPayload = await get<SeedTeamsResponse & TeamsResponse>(teamsUrl(COMPETITION));
-const matchesPayload = await get<MatchesResponse>(matchesUrl(COMPETITION));
-const scorersPayload = await get<ScorersResponse>(scorersUrl(COMPETITION));
+const teamsPayload = await get<SeedTeamsResponse & TeamsResponse>(forSeason(teamsUrl(COMPETITION)));
+const matchesPayload = await get<MatchesResponse>(forSeason(matchesUrl(COMPETITION)));
+const scorersPayload = await get<ScorersResponse>(forSeason(scorersUrl(COMPETITION)));
 
 /** Club plus the state parsed from the address, which the API has no field for. */
 interface SeedClub extends Omit<Club, "state"> {
   state: string | null;
 }
+
+/**
+ * The coach each club had in the snapshot being replaced. Upstream drops the
+ * `coach` of a finished season, and `clubs.ts` is the floor `/api/coaches` falls
+ * back to — so writing that silence down would blank twenty names in production.
+ */
+const previousCoach = new Map(PREVIOUS_CLUBS.map((club) => [club.code, club.coach]));
 
 const rawTeams = teamsPayload.teams ?? [];
 const clubs: SeedClub[] = rawTeams
@@ -103,8 +139,10 @@ const clubs: SeedClub[] = rawTeams
     }
     const website = officialSiteUrl(team.website ?? undefined);
     const address = clubAddress(team.address);
+    const coach = club.coach ?? previousCoach.get(club.code);
     return {
       ...club,
+      ...(coach ? { coach } : {}),
       state: stateFrom(team.address),
       ...(website ? { website } : {}),
       ...(address ? { address } : {}),
@@ -123,6 +161,16 @@ for (const { key, values } of duplicateClubKeys(clubs)) {
 if (clubs.length === 0) {
   console.error("Error: upstream returned no teams.");
   process.exit(1);
+}
+
+const upstreamCoach = new Set(
+  rawTeams.map(clubFromTeam).flatMap((club) => (club?.coach ? [club.code] : [])),
+);
+const carried = clubs.filter((club) => club.coach && !upstreamCoach.has(club.code));
+if (carried.length) {
+  console.warn(
+    `Warning: coach kept from the previous snapshot for ${carried.map((club) => club.shortName).join(", ")}`,
+  );
 }
 
 // Not fatal, on the same reasoning as an empty squad below: a club genuinely

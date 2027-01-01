@@ -151,13 +151,41 @@ HAVE=$(node --disable-warning=ExperimentalWarning --import tsx -e \
   'import { CLUB_SCOUTS_THROUGH_ROUND as r } from "@/src/data/club-scouts"; console.log(r);')
 printf 'club-scouts.ts is at rodada %s\n\n' "$HAVE"
 
+# --- a constructed calendar -------------------------------------------------
+# **The third inherited dependency.** `--list` was asserted against the real seed,
+# which only worked while the season had a rodada left to play: once the seed
+# reached rodada 38 there was no next one to start at and no placeholder kickoff
+# to flag, and both assertions went red on a correct script. So case 1 reads a
+# calendar of three rodadas — one synced, one with real times, one at 00:00Z.
+# `tsconfig.json` is COPIED, because the `@/` alias resolves from its real path.
+MID="$BIN/midseason"
+mkdir -p "$MID/src/data"
+for entry in "$FAKE"/*; do
+  case "${entry##*/}" in src | tsconfig.json) continue ;; esac
+  ln -s "$entry" "$MID/${entry##*/}"
+done
+cp "$ROOT/tsconfig.json" "$MID/tsconfig.json"
+printf 'export const CLUB_SCOUTS_THROUGH_ROUND = 28;\n' > "$MID/src/data/club-scouts.ts"
+cat > "$MID/src/data/matches.ts" <<'FIXTURE'
+export const SEED_MATCHES = [
+  { round: 28, kickoff: "2026-09-20T19:00:00Z", status: "FINISHED", homeGoals: 1 },
+  { round: 29, kickoff: "2026-10-08T22:30:00Z", status: "SCHEDULED", homeGoals: null },
+  { round: 30, kickoff: "2026-10-11T00:00:00Z", status: "SCHEDULED", homeGoals: null },
+];
+FIXTURE
+
 echo "1. --list needs no network and lists only unsynced rounds"
-CARTOLA_HAS=0 run env PATH="$BIN:$PATH" $SCRIPT --list
-out=$($SCRIPT --list 2>/dev/null)
+: > "$LOG"
+out=$(REH_FAKE="$MID" CARTOLA_HAS=0 $SCRIPT --list 2>/dev/null)
 check "exit 0" "$?" "0"
-if printf '%s' "$out" | grep -qE "^  $((HAVE + 1)) "; then ok "starts at rodada $((HAVE+1))"; else bad "does not start at $((HAVE+1))"; fi
-if printf '%s' "$out" | grep -qE "^  $HAVE "; then bad "lists an already-synced rodada"; else ok "omits synced rodadas"; fi
-if printf '%s' "$out" | grep -q "times not published"; then ok "flags placeholder kickoffs"; else bad "no placeholder note"; fi
+if printf '%s' "$out" | grep -qE '^  29 +2026-10-08 +2026-10-10 *$'; then ok "starts at rodada 29, with no note"; else bad "does not start at 29"; fi
+if printf '%s' "$out" | grep -qE '^  28 '; then bad "lists an already-synced rodada"; else ok "omits synced rodadas"; fi
+if printf '%s' "$out" | grep -qE '^  30 .*times not published'; then ok "flags placeholder kickoffs"; else bad "no placeholder note"; fi
+# The real seed, whatever rodada it is at: a finished season lists nothing.
+LAST=$(node --disable-warning=ExperimentalWarning --import tsx -e \
+  'import { SEED_MATCHES as m } from "@/src/data/matches"; console.log(Math.max(...m.map((x) => x.round)));')
+check "the real seed lists every rodada after $HAVE and no other" \
+  "$($SCRIPT --list 2>/dev/null | grep -cE '^  [ 0-9][0-9] ')" "$((LAST - HAVE))"
 
 echo "2. --check with caRtola level: nothing due, exit 0"
 CARTOLA_HAS=$HAVE $SCRIPT --check >/dev/null 2>&1

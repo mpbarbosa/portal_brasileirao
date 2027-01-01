@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-10-12",
+  "snapshot": "2027-01-01",
   "club": {
     "code": "1783",
     "name": "Flamengo",
@@ -574,6 +574,158 @@
         "goalsFor": 1,
         "goalsAgainst": 0,
         "result": "V"
+      }
+    },
+    {
+      "round": 31,
+      "open": 1,
+      "close": 1,
+      "best": 1,
+      "worst": 2,
+      "points": 3,
+      "totalPoints": 67,
+      "played": 31,
+      "result": "V",
+      "moved": 0,
+      "match": {
+        "opponent": "Bahia",
+        "home": false,
+        "goalsFor": 3,
+        "goalsAgainst": 0,
+        "result": "V"
+      }
+    },
+    {
+      "round": 32,
+      "open": 1,
+      "close": 1,
+      "best": 1,
+      "worst": 2,
+      "points": 3,
+      "totalPoints": 70,
+      "played": 32,
+      "result": "V",
+      "moved": 0,
+      "match": {
+        "opponent": "Atlético-MG",
+        "home": true,
+        "goalsFor": 3,
+        "goalsAgainst": 2,
+        "result": "V"
+      }
+    },
+    {
+      "round": 33,
+      "open": 1,
+      "close": 1,
+      "best": 1,
+      "worst": 1,
+      "points": 3,
+      "totalPoints": 73,
+      "played": 33,
+      "result": "V",
+      "moved": 0,
+      "match": {
+        "opponent": "Vasco da Gama",
+        "home": false,
+        "goalsFor": 4,
+        "goalsAgainst": 1,
+        "result": "V"
+      }
+    },
+    {
+      "round": 34,
+      "open": 1,
+      "close": 1,
+      "best": 1,
+      "worst": 1,
+      "points": 3,
+      "totalPoints": 76,
+      "played": 34,
+      "result": "V",
+      "moved": 0,
+      "match": {
+        "opponent": "Grêmio",
+        "home": true,
+        "goalsFor": 3,
+        "goalsAgainst": 1,
+        "result": "V"
+      }
+    },
+    {
+      "round": 35,
+      "open": 1,
+      "close": 1,
+      "best": 1,
+      "worst": 1,
+      "points": 3,
+      "totalPoints": 79,
+      "played": 35,
+      "result": "V",
+      "moved": 0,
+      "match": {
+        "opponent": "Athletico-PR",
+        "home": true,
+        "goalsFor": 2,
+        "goalsAgainst": 1,
+        "result": "V"
+      }
+    },
+    {
+      "round": 36,
+      "open": 1,
+      "close": 1,
+      "best": 1,
+      "worst": 1,
+      "points": 1,
+      "totalPoints": 80,
+      "played": 36,
+      "result": "E",
+      "moved": 0,
+      "match": {
+        "opponent": "Palmeiras",
+        "home": false,
+        "goalsFor": 1,
+        "goalsAgainst": 1,
+        "result": "E"
+      }
+    },
+    {
+      "round": 37,
+      "open": 1,
+      "close": 1,
+      "best": 1,
+      "worst": 1,
+      "points": 1,
+      "totalPoints": 81,
+      "played": 37,
+      "result": "E",
+      "moved": 0,
+      "match": {
+        "opponent": "Coritiba",
+        "home": false,
+        "goalsFor": 2,
+        "goalsAgainst": 2,
+        "result": "E"
+      }
+    },
+    {
+      "round": 38,
+      "open": 1,
+      "close": 1,
+      "best": 1,
+      "worst": 1,
+      "points": 1,
+      "totalPoints": 82,
+      "played": 38,
+      "result": "E",
+      "moved": 0,
+      "match": {
+        "opponent": "Chapecoense",
+        "home": true,
+        "goalsFor": 0,
+        "goalsAgainst": 0,
+        "result": "E"
       }
     }
   ],
